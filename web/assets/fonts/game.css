@@ -1,0 +1,130 @@
+/* Approved compact game type; landing and papers keep their own typography. */
+@font-face {
+  font-family: 'DOLLAIR Onest';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/assets/fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/pixelify-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/assets/fonts/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{font-family:'DOLLAIR Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/pressstart-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+
+
+
+html{--selected-game-font:'DOLLAIR Press Start 2P';font-synthesis:none}
+ html[data-game-font=pressstart] body,html[data-game-font=pressstart] body *{font-family:var(--selected-game-font),'DOLLAIR Onest',sans-serif!important}
+ html[data-game-font=pressstart] .dl-pc-utility{width:68px}
+ html[data-game-font=pressstart] body{font-size:12px}
+ html[data-game-font=pressstart] .dl-pc-utility{width:84px;font-size:9px}
+ html[data-game-font=pressstart] .dl-pc-destination{font-size:12px}
+ html[data-game-font=pressstart] .dl-hud-button[data-hud-role=menu]{width:84px!important}
+ html[data-game-font=pressstart] .dl-hud-button[data-hud-role=menu] span:not([style*="position:absolute"]){font-size:8px!important;max-width:none!important;letter-spacing:0!important}
+ html[data-game-font=pressstart] .dl-pc-shift strong{font-size:13px}
+ 
+/* Square advances need real wrapping, not smaller hit targets or ellipses. */
+html[data-game-font=pressstart] [data-font-panel]{max-width:calc(100% - 20px);line-height:1.5}
+html[data-game-font=pressstart] [data-font-panel]>div:first-child{flex-shrink:0}
+html[data-game-font=pressstart] [data-font-panel]>div:first-child span{overflow-wrap:anywhere;line-height:1.5!important}
+html[data-game-font=pressstart] .dl-scroll{min-height:0;overscroll-behavior:contain;overflow-x:hidden!important}
+html[data-game-font=pressstart] [data-font-panel] :is(strong,span,p,h3,dt,dd){overflow-wrap:anywhere}
+html[data-game-font=pressstart] [data-font-block=hero] span{line-height:1.5!important}
+html[data-game-font=pressstart] [data-font-block=stats] span{white-space:normal!important;overflow:visible!important;line-height:1.5!important}
+html[data-game-font=pressstart] [data-font-block=stats]{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))!important}
+html[data-game-font=pressstart] [data-font-block=rows]>div{flex-wrap:wrap!important;row-gap:9px!important}
+html[data-game-font=pressstart] [data-font-block=rows]>div>div:nth-child(2){flex:1 1 calc(100% - 62px)!important;min-width:0}
+html[data-game-font=pressstart] [data-font-block=rows]>div>div:nth-child(2)>*{line-height:1.5!important}
+html[data-game-font=pressstart] [data-font-block=rows]>div>span{flex:1 1 90px!important;white-space:normal!important;line-height:1.5}
+html[data-game-font=pressstart] [data-font-block=rows]>div>button{flex:1 1 130px!important;max-width:100%!important;min-height:40px;height:auto!important;padding:9px 10px!important;white-space:normal!important;overflow:visible!important;line-height:1.5}
+html[data-game-font=pressstart] [data-font-block=seg] button,
+html[data-game-font=pressstart] [data-font-block=btns] button{min-height:44px;height:auto!important;padding:8px 6px!important;white-space:normal!important;overflow:visible!important;line-height:1.5;overflow-wrap:anywhere}
+html[data-game-font=pressstart] [data-font-block=seg] button{font-size:9px!important}
+html[data-game-font=pressstart] [data-font-block=head]{flex-wrap:wrap!important;line-height:1.5}
+html[data-game-font=pressstart] [data-font-block=head]>span{min-width:0}
+html[data-game-font=pressstart] [data-font-block=banner]>div{min-width:0}
+html[data-game-font=pressstart] [data-font-block=banner] strong{line-height:1.5}
+html[data-game-font=pressstart] [data-font-block=range]>div:first-child,
+html[data-game-font=pressstart] [data-font-block=meter]>div:first-child{flex-wrap:wrap;line-height:1.5}
+html[data-game-font=pressstart] [data-font-block=tiles] span{line-height:1.5!important}
+html[data-game-font=pressstart] [data-font-block=unit-cards] [data-font-stat]{white-space:normal!important;overflow:visible!important;font-size:9px!important;line-height:1.5}
+html[data-game-font=pressstart] .dl-upgrade-tab-label{white-space:normal;text-align:center;overflow-wrap:anywhere;line-height:1.5}
+html[data-game-font=pressstart] .dl-upgrade-nav button{min-height:78px}
+html[data-game-font=pressstart] :is(.dl-upgrade-card h3,.dl-upgrade-reward h3,.dl-upgrade-detail-head h3,.dl-supply-hero h3){line-height:1.5}
+html[data-game-font=pressstart] .dl-upgrade-facts>div{flex-wrap:wrap;line-height:1.5}
+html[data-game-font=pressstart] .dl-upgrade-facts :is(dt,dd){min-width:0;overflow-wrap:anywhere}
+html[data-game-font=pressstart] :is(.dl-upgrade-buy,.dl-upgrade-open,.dl-pack-buy,.dl-starter-buy){min-height:48px;height:auto;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+html[data-game-font=pressstart] .dl-starter-heading{flex-wrap:wrap}
+html[data-game-font=pressstart] .dl-starter-heading strong{line-height:1.5}
+html[data-game-font=pressstart] .dl-starter-value{font-size:14px;flex-wrap:wrap;justify-content:center;line-height:1.5}
+html[data-game-font=pressstart] .dl-starter-reward{gap:6px}
+html[data-game-font=pressstart] :is(.dl-starter-label,.dl-starter-fact){line-height:1.5}
+html[data-game-font=pressstart] [data-font-overlay=confirm]>div{max-height:calc(100% - 24px);overflow:auto;line-height:1.5}
+html[data-game-font=pressstart] [data-font-overlay=confirm] button{min-height:50px;height:auto!important;padding:10px;line-height:1.5;overflow-wrap:anywhere}
+html[data-game-font=pressstart] [data-font-repair]{max-height:calc(100% - 24px);overflow:auto;line-height:1.5}
+html[data-game-font=pressstart] [data-font-repair]>div:first-child{flex-wrap:wrap}
+html[data-game-font=pressstart] [data-font-repair]>div:first-child>div{min-width:0}
+html[data-game-font=pressstart] [data-font-repair]>div:last-child{flex-wrap:wrap}
+html[data-game-font=pressstart] [data-font-repair] button{white-space:normal;line-height:1.5}
+html[data-game-font=pressstart] :is([data-chess-result],[data-breach-result]){max-height:calc(100% - 24px);overflow:auto;line-height:1.5}
+html[data-game-font=pressstart] [data-chess-result]>div:last-child{flex-wrap:wrap;justify-content:center}
+html[data-game-font=pressstart] [data-chess-result] button{font-size:10px;line-height:1.5;min-height:46px;height:auto!important;padding:10px!important}
+html[data-game-font=pressstart] .dl-pc-place{white-space:normal;line-height:1.5}
+html[data-game-font=pressstart] .dl-pc-name{display:flex;align-items:baseline;gap:4px;font-size:9px;white-space:normal;line-height:1.5;overflow:visible}
+html[data-game-font=pressstart] .dl-pc-name small{flex:none;margin-left:0;padding-left:0}
+html[data-game-font=pressstart] [data-font-goal]{white-space:normal!important;overflow:visible!important;line-height:1.5!important;font-size:9px!important}
+html[data-game-font=pressstart] .dl-pc-shift small{white-space:normal;line-height:1.5;max-width:100%}
+@media(max-width:899px){
+ html[data-game-font=pressstart] [data-font-panel]{max-width:none}
+ html[data-game-font=pressstart] [data-font-panel]>div:first-child{gap:8px!important;padding:12px!important}
+ html[data-game-font=pressstart] [data-font-panel]>div:first-child>div:first-child{width:40px!important;height:40px!important}
+ html[data-game-font=pressstart] [data-font-panel]>div:first-child>div:nth-child(2)>span:first-child{font-size:14px!important}
+ html[data-game-font=pressstart] .dl-upgrade-nav button{font-size:8px;min-height:72px}
+ html[data-game-font=pressstart] .dl-upgrade-rewards{grid-template-columns:minmax(0,1fr)}
+ html[data-game-font=pressstart] .dl-upgrade-grid{gap:8px}
+ html[data-game-font=pressstart] .dl-upgrade-card h3{font-size:12px}
+ html[data-game-font=pressstart] .dl-upgrade-open{font-size:10px;flex-wrap:wrap;line-height:1.5;gap:5px}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=shift],[data-hud-role=shift-start]){gap:7px!important;padding:6px!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=shift],[data-hud-role=shift-start])>div:last-child{min-width:0}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=shift],[data-hud-role=shift-start])>div:first-child{width:28px!important;height:28px!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=shift],[data-hud-role=shift-start]) span{white-space:normal!important;line-height:1.5!important;overflow:visible!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=shift],[data-hud-role=shift-start]) span:first-child{font-size:9px!important}
+ html[data-game-font=pressstart] [data-chess]>div:nth-child(2){height:auto!important;flex-wrap:wrap;align-content:flex-start}
+ html[data-game-font=pressstart] [data-chess]>div:nth-child(2)>div:first-child{flex-basis:100%!important;padding-bottom:4px}
+ html[data-game-font=pressstart] [data-chess]>div:nth-child(2)>div:first-child>span{white-space:normal!important;font-size:9px!important;line-height:1.5!important}
+ html[data-game-font=pressstart] [data-chess-shop]>span:first-of-type{white-space:normal!important;line-height:1.5;font-size:8px!important;overflow-wrap:anywhere}
+ html[data-game-font=pressstart] [data-breach]>div:nth-child(2){flex-wrap:wrap;gap:5px!important}
+ html[data-game-font=pressstart] [data-breach]>div:nth-child(2)>div:first-child{flex-basis:100%!important}
+ html[data-game-font=pressstart] [data-breach]>div:nth-child(2)>div:first-child>span{white-space:normal!important;line-height:1.5!important;overflow:visible!important;font-size:9px!important}
+ html[data-game-font=pressstart] [data-breach] [data-unit]{min-width:0}
+ html[data-game-font=pressstart] [data-breach] [data-unit]>span:first-of-type{font-size:8px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.5}
+ html[data-game-font=pressstart] [data-breach] button:not([data-unit]){max-width:100%;white-space:normal!important;height:auto!important;min-height:36px;line-height:1.5;padding:8px!important;font-size:8px!important}
+ html[data-game-font=pressstart] [data-breach] [data-unit]~div>span{white-space:normal!important;line-height:1.5;font-size:8px!important}
+}
+@media(min-width:701px) and (max-width:899px),(max-height:519px){
+ html[data-game-font=pressstart] [data-chess]>div:nth-child(2){flex-wrap:nowrap}
+ html[data-game-font=pressstart] [data-chess]>div:nth-child(2)>div:first-child{flex-basis:auto!important;padding-bottom:0}
+ html[data-game-font=pressstart] [data-breach]>div:nth-child(2){flex-wrap:nowrap}
+ html[data-game-font=pressstart] [data-breach]>div:nth-child(2)>div:first-child{flex-basis:auto!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=power],[data-hud-role=heat]){gap:4px!important;padding:0 5px!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=power],[data-hud-role=heat])>span:nth-child(2){display:none!important}
+ html[data-game-font=pressstart] .dl-hud-button:is([data-hud-role=power],[data-hud-role=heat])>span:last-child{min-width:0!important;flex:1;font-size:8px!important}
+}
+
+ 
+html[data-game-font=pressstart] .dl-pc-number{font-size:16px}

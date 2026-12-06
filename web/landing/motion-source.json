@@ -1,0 +1,9 @@
+{
+  "name": "motion",
+  "version": "14.3.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/motion/-/motion-14.3.0.tgz",
+  "integrity": "sha512-yh/nHYjikl68+FTxAMywFYzzj21/oGY7RGCfkqN5zpuT1rk3rp0lKfVU8EUq0A64qQeGnxuKUJWP85MipqdLBw==",
+  "file": "dist/motion.js",
+  "sha256": "556be1c01a73757db8462d6440087518449cf9c0fd10f941999ab08c1b0fe8da"
+}

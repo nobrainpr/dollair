@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOLLAIR Store Deploy</title>
+<link rel="icon" href="assets/dollair-emblem.svg">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141826;--card:#fffaf0;--soft:#f6eedd;--ink:#1e2233;--muted:#6b6577;--mint:#2fae7e;--mint-soft:#dcf3e8;--line:#e5dac4;--bad:#c4554a;--bad-soft:#fbe4e0;--amber:#c98a1b;--amber-soft:#fdf0d4;--blue:#3a6fb0;--blue-soft:#e2ecf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Onest,system-ui,sans-serif;color:var(--ink);padding:28px 16px 120px;font-size:15px}
+main{max-width:960px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+header{color:#fffaf0;padding:0 4px}
+header h1{margin:0 0 6px;font-size:26px}
+header p{margin:0;color:#b9bccb;line-height:1.5;max-width:720px}
+section{background:var(--card);border-radius:20px;padding:22px;border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:10px}
+h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fffaf0;font-size:14px}
+.sub{color:var(--muted);line-height:1.5;margin:0 0 16px;font-size:14px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+select,input{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--mint)}
+input.addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+input.invalid{border-color:var(--bad);background:var(--bad-soft)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.field{min-width:0}
+.inline{display:flex;gap:8px}.inline>input{flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+button{font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+button.go{background:var(--mint);color:#fff}
+button.small{padding:6px 10px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+button.ghost{border-color:var(--line);box-shadow:none;background:transparent;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600}
+.chip.ok{background:var(--mint-soft);color:#1d7a57}.chip.warn{background:var(--amber-soft);color:#8a5d0e}.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:14px;margin-bottom:18px}
+.tabs button{flex:1;border:0;box-shadow:none;background:transparent;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line),0 0 0 2px var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:4px 0 6px}
+.fact{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
+.fact b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.fact span{overflow-wrap:anywhere}
+.note{padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:#24456e;font-size:13.5px;line-height:1.5;margin:0 0 16px}
+.note.warn{background:var(--amber-soft);color:#6f4b0c}
+details{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+.log{margin-top:14px;font-size:14px;line-height:1.5;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.log:empty{display:none}.log.bad{background:var(--bad-soft);color:var(--bad)}.log.ok{background:var(--mint-soft);color:#1d6a4c}
+.result{margin-top:14px}
+pre{position:relative;background:var(--ink);color:#d7efe9;padding:14px;border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all;margin:8px 0 0}
+ol.steps{margin:10px 0 0;padding-left:20px;line-height:1.6;font-size:14px}
+/* prices */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.toolbar input{flex:1 1 220px;width:auto}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{padding:6px 11px;font-size:13px;border:2px solid var(--line);box-shadow:none;font-weight:600;color:var(--muted)}
+.filters button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.filters .count{color:var(--muted);font-weight:500;margin-left:4px}
+.legend{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 8px;border-bottom:2px solid var(--line)}
+th.num,td.num{text-align:right}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.group td{background:var(--soft);font-weight:700;font-size:13px;padding:8px 10px;border-bottom:0}
+tr.item.changed td{background:#fff6e3}
+tr.item.off td.name{color:var(--muted)}
+td.name b{display:block;font-weight:600;font-size:14px}
+td.name small{color:var(--muted);font-size:11.5px}
+.rec{border:0;box-shadow:none;background:none;padding:4px 6px;font-weight:600;font-size:14px;color:var(--mint);text-decoration:underline dotted;cursor:pointer}
+.rec:disabled{color:var(--muted);text-decoration:none;opacity:1;cursor:default}
+.cur{font-size:14px;font-variant-numeric:tabular-nums}
+.cur.zero{color:var(--muted)}
+.price{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.price input{width:96px;text-align:right;padding:7px 9px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.new{background:var(--amber-soft);color:#8a5d0e}.tag.off{background:var(--bad-soft);color:var(--bad)}.tag.diff{background:var(--blue-soft);color:var(--blue)}
+td.st{width:110px}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(20,24,38,.96);border-top:2px solid #000;z-index:5;transform:translateY(110%);transition:transform .2s}
+.bar.show{transform:none}
+.bar>div{max-width:960px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar p{margin:0;color:#fffaf0;flex:1 1 240px;font-size:14px;line-height:1.4}
+.bar p small{color:#b9bccb;display:block}
+.bar button.ghost{color:#fffaf0;border-color:#444b63}
+@media (max-width:640px){
+  body{padding-bottom:170px}
+  section{padding:16px;border-radius:16px}
+  .tabs button{white-space:normal}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+  tr.item td{border:0;padding:0}
+  tr.item td.name{grid-column:1/-1}
+  tr.item td.num{text-align:left}
+  td.rc::before{content:"Rec.: ";color:var(--muted);font-size:12px}
+  td.cc::before{content:"In contract: ";color:var(--muted);font-size:12px}
+  td.st{width:auto}
+  .price{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p style="margin:0 0 10px"><a href="/admin" style="color:#9fe3c6;font-weight:600;text-decoration:none">← Admin panel</a></p>
+    <h1>DOLLAIR · USDG store</h1>
+    <p>Owner panel for the <b>DollairStore</b> contract: deploy a new store, change the treasury and the referrer share, set your own prices. The key never leaves your wallet: it signs every action, and gas needs the network's ETH.</p>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span>Wallet and network</h2>
+    <p class="sub">The network and store come from this site's server. For a new store on another domain, pick the network and wallet you need.</p>
+    <div class="grid">
+      <div class="field"><label for="net">Network</label><select id="net"></select></div>
+      <div class="field"><label for="wallet">Wallet</label><select id="wallet"></select></div>
+    </div>
+    <div class="row"><button id="connect" class="go">Connect wallet</button></div>
+    <div class="status" id="who"><span class="chip">Wallet not connected</span></div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Contract</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-current" aria-selected="true">Current store</button>
+      <button role="tab" id="tab-new" aria-selected="false">New contract</button>
+    </div>
+
+    <div id="pane-current">
+      <div class="field">
+        <label for="store">Store address</label>
+        <div class="inline"><input id="store" class="addr" placeholder="0x…" autocomplete="off" spellcheck="false"><button id="load" class="small">Read</button></div>
+        <span class="hint" id="store-hint">Filled in from this site's server. You can enter any store of yours on the selected network.</span>
+      </div>
+      <div class="facts" id="facts" hidden></div>
+      <details id="settings" hidden>
+        <summary>Treasury and referrer share</summary>
+        <div class="grid" style="margin-top:12px">
+          <div class="field">
+            <label for="cur-treasury">Treasury: payments arrive here</label>
+            <div class="inline"><input id="cur-treasury" class="addr" autocomplete="off" spellcheck="false"><button id="set-treasury" class="small">Change</button></div>
+          </div>
+          <div class="field">
+            <label for="cur-ref">Invite signer</label>
+            <input id="cur-ref" class="addr" placeholder="0x… · empty: off" autocomplete="off" spellcheck="false">
+            <span class="hint">Address of the game server's DL_PAY_REFERRAL_KEY.</span>
+          </div>
+          <div class="field">
+            <label for="cur-bps">Referrer share, %</label>
+            <div class="inline"><input id="cur-bps" type="number" min="0" max="20" step="0.5"><button id="set-ref" class="small">Save</button></div>
+            <span class="hint">0 to 20%. Recommended: 10%.</span>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div id="pane-new" hidden>
+      <p class="note">A new contract is a separate store with its own wallets: the old one keeps working while the game server points at it. After deploying, put the settings shown into the new domain's server and restart it.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="treasury">Treasury: all payments arrive here</label>
+          <div class="inline"><input id="treasury" class="addr" placeholder="0x…" autocomplete="off" spellcheck="false"><button class="small ghost" data-me="treasury">Mine</button></div>
+          <span class="hint">Prefer a separate wallet (cold or multisig), not the one that deploys.</span>
+        </div>
+        <div class="field">
+          <label for="owner">Contract owner</label>
+          <div class="inline"><input id="owner" class="addr" placeholder="0x… · empty: the connected wallet" autocomplete="off" spellcheck="false"><button class="small ghost" data-me="owner">Mine</button></div>
+          <span class="hint">Changes prices and the treasury, and can pause. If it is not the connected wallet, that owner sets the prices.</span>
+        </div>
+        <div class="field">
+          <label for="refsigner">Invite signer</label>
+          <div class="inline"><input id="refsigner" class="addr" placeholder="0x… · empty: no referrer share" autocomplete="off" spellcheck="false"><button class="small ghost" id="ref-from-server" hidden>From server</button></div>
+          <span class="hint">Address of DL_PAY_REFERRAL_KEY on the server that will sell. Can be turned on later.</span>
+        </div>
+        <div class="field">
+          <label for="bps">Referrer share, %</label>
+          <input id="bps" type="number" min="0" max="20" step="0.5" value="10">
+          <span class="hint">0 to 20%. Recommended: 10%.</span>
+        </div>
+      </div>
+      <div class="row">
+        <button id="deploy" class="go" disabled>Deploy and set prices</button>
+        <span class="hint" id="deploy-hint" style="margin:0">Prices come from the table below; check them first.</span>
+      </div>
+      <div class="result" id="result" hidden>
+        <p class="log ok" id="result-text"></p>
+        <label style="margin-top:12px">Settings for the game server <span class="hint" style="display:inline">— /etc/dollair-game/payments.env</span></label>
+        <pre id="env"></pre>
+        <div class="row" style="margin-top:8px"><button id="copy-env" class="small">Copy</button></div>
+        <ol class="steps">
+          <li>Add these lines to the new domain's server settings (and <span class="mono">DL_PAY_REFERRAL_KEY</span> if you turned the share on).</li>
+          <li>Restart the game server: the store starts selling at the contract's prices.</li>
+          <li>Later, change prices right here, in the "Current store" tab.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="log" id="log"></p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Prices</h2>
+    <p class="sub" id="prices-sub">Enter your price in USDG. The recommended one is what the economy was built on; click it to fill it in. 0 takes an item off sale. The game sells at the contract's price and refreshes the shop within 30 seconds.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search: item or key">
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="toolbar">
+      <button class="small" id="all-rec">All → recommended</button>
+      <button class="small ghost" id="reset">Reset edits</button>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Recommended</th><th class="num">In contract</th><th class="num">New price, USDG</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div>
+  <p id="bar-text"></p>
+  <button class="ghost small" id="bar-reset">Reset</button>
+  <button class="go" id="apply" disabled>Apply</button>
+</div></div>
+
+<script src="vendor/ethers.umd.min.js"></script>
+<script type="module">
+import { catalogue } from './lab/catalog.js';
+import { FIRST_DROP_TIERS } from './lab/first-drop.js';
+// Same presets as contracts/scripts/deploy.mjs. USDG: docs.paxos.com/guides/stablecoin/usdg
+const NETS = {
+  robinhood: { chainId: 4663, name: 'Robinhood Chain', usdg: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168', rpc: 'https://rpc.mainnet.chain.robinhood.com', explorer: 'https://robinhoodchain.blockscout.com', confirmations: 10 },
+  ink: { chainId: 57073, name: 'Ink', usdg: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D', rpc: 'https://rpc-gel.inkonchain.com', explorer: 'https://explorer.inkonchain.com', confirmations: 10 },
+  ethereum: { chainId: 1, name: 'Ethereum', usdg: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D', rpc: 'https://ethereum-rpc.publicnode.com', explorer: 'https://etherscan.io', confirmations: 3 },
+  arbitrum: { chainId: 42161, name: 'Arbitrum One', usdg: '0x004B506865409877C9fA29bfb1ebA929984B9bbC', rpc: 'https://arb1.arbitrum.io/rpc', explorer: 'https://arbiscan.io', confirmations: 10 },
+  'robinhood-testnet': { chainId: 46630, name: 'Robinhood Chain Testnet (test)', usdg: '0x7E955252E15c84f5768B83c41a71F9eba181802F', rpc: 'https://rpc.testnet.chain.robinhood.com', explorer: 'https://explorer.testnet.chain.robinhood.com', confirmations: 2 },
+  'ink-sepolia': { chainId: 763373, name: 'Ink Sepolia (test)', usdg: '0xAA6870F78AA8A3427C9fF808c5De901f08B83fcd', rpc: 'https://rpc-gel-sepolia.inkonchain.com', explorer: 'https://explorer-sepolia.inkonchain.com', confirmations: 2 },
+  sepolia: { chainId: 11155111, name: 'Sepolia (test)', usdg: '0xfBb2A78CceEb415b00300925e464C3E44E6e06b0', rpc: 'https://ethereum-sepolia-rpc.publicnode.com', explorer: 'https://sepolia.etherscan.io', confirmations: 2 },
+};
+const E = window.ethers, $ = id => document.getElementById(id);
+const log = (text, kind = '') => { $('log').textContent = text; $('log').className = 'log ' + kind; };
+const short = a => a ? a.slice(0, 6) + '…' + a.slice(-4) : '—';
+const fail = e => e?.shortMessage || e?.info?.error?.message || e?.message || String(e);
+for (const [key, n] of Object.entries(NETS)) $('net').add(new Option(`${n.name} · chain ${n.chainId}`, key));
+
+/* ---------- catalogue rows: the catalogue holds the recommended prices ---------- */
+const groupOf = (kind, it) => kind === 'pack' ? 'Packs' : kind === 'skin' ? 'Skins'
+  : kind === 'upgrade' ? (it.careDays ? 'Beep service' : it.effect ? 'Consumables' : 'Upgrades')
+  : it.kind ? 'Levels' : it.slot ? 'Building slots' : it.boost ? 'Boosts' : 'Arena robots';
+const items = [];
+for (const [kind, list] of [['pack', catalogue.packs], ['upgrade', catalogue.upgrades], ['skin', catalogue.skins], ['unlock', catalogue.unlocks]])
+  for (const it of list) if (it.p > 0) {
+    const key = kind + ':' + it.id;
+    items.push({ key, name: it.n, group: groupOf(kind, it), item: E.encodeBytes32String(key), rec: BigInt(it.p) * 10000n, chain: null, draft: '' });
+  }
+for (const tier of FIRST_DROP_TIERS) if (tier.price > 0) {
+  const key = `first-drop:${tier.id}`;
+  items.push({ key, name: `${tier.name} First Drop`, group: 'First Drop', item: E.encodeBytes32String(key), rec: BigInt(tier.price) * 10000n, chain: null, draft: '' });
+}
+// 6 decimals on-chain; the page shows and takes USDG with at most 2 decimals
+const show = u => { const s = E.formatUnits(u, 6); const [i, f = ''] = s.split('.'); return i + '.' + (f + '00').slice(0, Math.max(2, f.replace(/0+$/, '').length)); };
+const parse = s => { s = String(s).trim().replace(',', '.'); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; return E.parseUnits(s, 6); };
+
+let mode = 'current', filter = 'all', query = '';
+let signer = null, account = null, server = null, info = null;
+const base = x => mode === 'new' ? null : x.chain;           // what the contract holds now (null: unknown / not deployed)
+const want = x => x.draft === '' ? base(x) ?? x.rec : parse(x.draft); // what the owner asks for
+const changed = x => { const w = want(x); return w !== null && base(x) !== null && w !== base(x); };
+
+function buildRows() {
+  const tb = $('rows'); tb.textContent = ''; let group = null;
+  for (const x of items) {
+    if (x.group !== group) { group = x.group; const g = tb.insertRow(); g.className = 'group'; g.dataset.group = group; const c = g.insertCell(); c.colSpan = 5; c.textContent = group; }
+    const tr = tb.insertRow(); tr.className = 'item'; x.tr = tr;
+    tr.innerHTML = `<td class="name"><b></b><small class="mono"></small></td><td class="num rc"><button class="rec" title="Use the recommended price"></button></td><td class="num cc"><span class="cur"></span></td><td class="num"><div class="price"><input inputmode="decimal" autocomplete="off" aria-label="New price"></div></td><td class="st"></td>`;
+    tr.querySelector('b').textContent = x.name; tr.querySelector('small').textContent = x.key;
+    const rec = tr.querySelector('.rec'); rec.textContent = show(x.rec);
+    rec.onclick = () => { x.draft = show(x.rec); x.input.value = x.draft; refresh(); };
+    x.input = tr.querySelector('input');
+    x.input.oninput = () => { x.draft = x.input.value; refresh(); };
+    x.input.onblur = () => { const v = parse(x.draft); if (v !== null) { x.draft = show(v); x.input.value = x.draft; } };
+  }
+}
+function paintRow(x) {
+  const cur = base(x), w = want(x), bad = x.draft !== '' && w === null;
+  const c = x.tr.querySelector('.cur'); c.textContent = cur === null ? (mode === 'new' ? 'none' : '—') : cur === 0n ? 'not for sale' : show(cur); c.className = 'cur' + (!cur ? ' zero' : '');
+  if (document.activeElement !== x.input) x.input.value = x.draft !== '' ? x.draft : w === null ? '' : show(w);
+  x.input.classList.toggle('invalid', bad);
+  x.tr.querySelector('.rec').disabled = w === x.rec;
+  const ch = changed(x); x.tr.classList.toggle('changed', ch); x.tr.classList.toggle('off', w === 0n);
+  x.tr.querySelector('.st').innerHTML = bad ? '<span class="tag off">error</span>' : w === 0n ? '<span class="tag off">off sale</span>'
+    : ch ? '<span class="tag new">will change</span>' : w !== x.rec ? '<span class="tag diff">not rec.</span>' : '';
+}
+const FILTERS = () => [['all', 'All'], ...(mode === 'current' ? [['changed', 'Changed']] : []), ['diff', 'Not as recommended'], ['off', 'Not for sale']];
+const pass = (x, f) => f === 'all' || (f === 'changed' ? changed(x) : f === 'diff' ? want(x) !== x.rec : want(x) === 0n);
+function refresh() {
+  for (const x of items) paintRow(x);
+  const fbox = $('filters'); fbox.textContent = '';
+  if (mode === 'new' && filter === 'changed') filter = 'all';
+  for (const [id, label] of FILTERS()) {
+    const b = document.createElement('button'); b.setAttribute('aria-pressed', String(filter === id));
+    b.innerHTML = `${label}<span class="count">${items.filter(x => pass(x, id)).length}</span>`; b.onclick = () => { filter = id; refresh(); }; fbox.append(b);
+  }
+  const shown = new Set();
+  for (const x of items) { const vis = pass(x, filter) && (!query || (x.name + ' ' + x.key).toLowerCase().includes(query)); x.tr.hidden = !vis; if (vis) shown.add(x.group); }
+  for (const g of $('rows').querySelectorAll('tr.group')) g.hidden = !shown.has(g.dataset.group);
+  let empty = $('rows').querySelector('.empty-row');
+  if (!shown.size) { if (!empty) { empty = $('rows').insertRow(); empty.className = 'empty-row'; empty.innerHTML = '<td colspan="5" class="empty">Nothing found</td>'; } } else empty?.remove();
+  // the bottom bar: what one transaction would send
+  const todo = items.filter(changed), bad = items.filter(x => x.draft !== '' && want(x) === null).length;
+  const bar = $('bar'); bar.classList.toggle('show', mode === 'current' && (todo.length > 0 || bad > 0));
+  $('bar-text').innerHTML = bad ? `Fix ${bad} ${plural(bad, 'price', 'prices')}: a number with at most two decimals.<small>For example 0, 0.99 or 19.99</small>`
+    : `${todo.length} ${plural(todo.length, 'price changes', 'prices change')} in one transaction.<small>${todo.slice(0, 3).map(x => `${x.name}: ${base(x) ? show(base(x)) : 'not for sale'} → ${want(x) ? show(want(x)) : 'off sale'}`).join(' · ')}${todo.length > 3 ? ' · …' : ''}</small>`;
+  $('apply').disabled = !!bad || !todo.length || !info?.isOwner;
+  $('apply').textContent = !signer ? 'Connect wallet' : info && !info.isOwner ? 'Owner only' : 'Apply';
+  $('deploy').disabled = !signer || !!bad;
+}
+const plural = (n, one, many) => n === 1 ? one : many;
+$('search').oninput = e => { query = e.target.value.trim().toLowerCase(); refresh(); };
+$('all-rec').onclick = () => { for (const x of items) x.draft = show(x.rec); refresh(); };
+$('reset').onclick = $('bar-reset').onclick = () => { for (const x of items) x.draft = ''; refresh(); };
+
+/* ---------- wallets (EIP-6963: every installed wallet announces itself) ---------- */
+const wallets = new Map();
+function addWallet(id, name, provider) {
+  if (!provider || [...wallets.values()].some(w => w.provider === provider)) return;
+  // a wallet may announce itself late: it replaces the "not found" placeholder
+  if (!wallets.size) { $('wallet').textContent = ''; $('connect').disabled = false; if ($('log').classList.contains('bad')) log(''); }
+  wallets.set(id, { name, provider }); $('wallet').add(new Option(name, id));
+}
+window.addEventListener('eip6963:announceProvider', e => addWallet(e.detail.info.uuid, e.detail.info.name, e.detail.provider));
+window.dispatchEvent(new Event('eip6963:requestProvider'));
+setTimeout(() => {
+  addWallet('injected', wallets.size ? 'Default wallet (window.ethereum)' : 'Browser wallet', window.ethereum);
+  if (!wallets.size) { $('wallet').add(new Option('No wallet found', '')); $('connect').disabled = true; log('No wallet found: install MetaMask or Rabby, or open this page in a wallet browser.', 'bad'); }
+}, 400);
+const chosen = () => wallets.get($('wallet').value);
+const eth = () => chosen().provider;
+const net = () => NETS[$('net').value];
+async function ensureChain(n) {
+  const hex = '0x' + n.chainId.toString(16);
+  if ((await eth().request({ method: 'eth_chainId' })).toLowerCase() === hex) return;
+  try { await eth().request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] }); }
+  catch (e) { if (e.code !== 4902) throw e; await eth().request({ method: 'wallet_addEthereumChain', params: [{ chainId: hex, chainName: n.name, nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 }, rpcUrls: [n.rpc], blockExplorerUrls: [n.explorer] }] }); }
+}
+async function fresh() { await ensureChain(net()); signer = await new E.BrowserProvider(eth()).getSigner(); account = await signer.getAddress(); return signer; }
+function disconnect(text) { signer = account = info = null; paintWho(); $('facts').hidden = $('settings').hidden = true; log(text); refresh(); }
+async function paintWho() {
+  const box = $('who');
+  if (!signer) { box.innerHTML = '<span class="chip">Wallet not connected</span>'; $('connect').textContent = 'Connect wallet'; $('connect').classList.add('go'); return; }
+  $('connect').textContent = 'Reconnect'; $('connect').classList.remove('go');
+  const bal = await signer.provider.getBalance(account).catch(() => null);
+  box.innerHTML = `<span class="chip ok">● <span class="mono">${short(account)}</span></span><span class="chip">${net().name}</span>`
+    + (bal === null ? '' : `<span class="chip ${bal === 0n ? 'bad' : ''}">${Number(E.formatEther(bal)).toFixed(5)} ETH for gas</span>`);
+}
+async function connect() {
+  if (!chosen()) return;
+  try {
+    await eth().request({ method: 'eth_requestAccounts' }); await fresh(); await paintWho();
+    if (!$('treasury').value) $('treasury').value = account;
+    log(''); if (mode === 'current' && $('store').value.trim()) await load(); else refresh();
+  } catch (e) { log(`Could not connect to "${chosen().name}": ${fail(e)}. Unlock the wallet and check it has an EVM account (0x…), or pick another.`, 'bad'); }
+}
+
+/* ---------- current store: read everything through the wallet (the site's CSP allows no outside RPC) ---------- */
+const art = () => fetch('deploy/DollairStore.json').then(r => r.json());
+async function storeContract() {
+  const address = E.getAddress($('store').value.trim());
+  if (await signer.provider.getCode(address) === '0x') throw new Error(`no contract at ${address} on ${net().name}: check the network and address`);
+  return new E.Contract(address, (await art()).abi, signer);
+}
+async function load() {
+  if (!signer) return log('Connect a wallet to read the store.', 'bad');
+  try {
+    log('Reading the store…'); await fresh(); const store = await storeContract();
+    const [owner, treasury, paused] = await Promise.all([store.owner(), store.treasury(), store.paused()]);
+    let ref = null; try { ref = [await store.referralSigner(), Number(await store.referralBps())]; } catch {}
+    const prices = await Promise.all(items.map(x => store.price(x.item)));
+    items.forEach((x, i) => { x.chain = prices[i]; });
+    info = { address: await store.getAddress(), owner, treasury, paused, ref, isOwner: owner.toLowerCase() === account.toLowerCase() };
+    paintFacts(); log(info.isOwner ? 'Store read. Change prices in the table; the changes go out in one transaction.' : `You are not the owner: only ${owner} changes prices and settings.`, info.isOwner ? 'ok' : 'bad');
+  } catch (e) { info = null; for (const x of items) x.chain = null; $('facts').hidden = $('settings').hidden = true; log('Could not read the store: ' + fail(e), 'bad'); }
+  refresh();
+}
+function paintFacts() {
+  const f = $('facts'), onSale = items.filter(x => x.chain > 0n).length, link = a => `<a class="mono" href="${net().explorer}/address/${a}" target="_blank" rel="noopener">${short(a)}</a>`;
+  f.hidden = false;
+  f.innerHTML = [
+    ['Owner', link(info.owner) + (info.isOwner ? ' <span class="chip ok">you</span>' : ' <span class="chip bad">not you</span>')],
+    ['Treasury', link(info.treasury)],
+    ['Referrer share', !info.ref ? 'none (old contract)' : info.ref[1] && info.ref[0] !== E.ZeroAddress ? info.ref[1] / 100 + '% · ' + short(info.ref[0]) : 'off'],
+    ['Sales', (info.paused ? '<span class="chip bad">paused</span> ' : '') + `${onSale} of ${items.length} items on sale`],
+  ].map(([k, v]) => `<div class="fact"><b>${k}</b><span>${v}</span></div>`).join('');
+  $('settings').hidden = !info.isOwner || !info.ref;
+  $('cur-treasury').value = info.treasury;
+  if (info.ref) { $('cur-ref').value = info.ref[0] === E.ZeroAddress ? '' : info.ref[0]; $('cur-bps').value = info.ref[1] / 100; }
+}
+// a wallet without enough ETH fails with an unclear error, so say how much is missing before asking
+async function gasCheck(estimate) {
+  const gas = await estimate, fee = await signer.provider.getFeeData(), need = gas * (fee.maxFeePerGas ?? fee.gasPrice), have = await signer.provider.getBalance(account);
+  if (have < need) throw new Error(`gas needs about ${E.formatEther(need)} ETH, the wallet has ${E.formatEther(have)}: top up ${E.formatEther(need - have)} ETH`);
+}
+async function sendPrices(store, todo) {
+  const args = [todo.map(x => x.item), todo.map(want)];
+  await gasCheck(store.setPrices.estimateGas(...args));
+  log(`Setting ${todo.length} ${plural(todo.length, 'price', 'prices')}: confirm the transaction in your wallet…`);
+  const tx = await store.setPrices(...args); log('Transaction sent, waiting for a block…'); await tx.wait();
+}
+$('apply').onclick = async () => {
+  const todo = items.filter(changed); if (!todo.length) return;
+  $('apply').disabled = true;
+  try {
+    await fresh(); const store = await storeContract();
+    if ((await store.owner()).toLowerCase() !== account.toLowerCase()) throw new Error('only the contract owner changes prices');
+    await sendPrices(store, todo);
+    for (const x of todo) { x.chain = want(x); x.draft = ''; }
+    paintFacts(); log(`Done: ${todo.length} ${plural(todo.length, 'price updated', 'prices updated')}. In the game within 30 seconds.`, 'ok');
+  } catch (e) { log('Prices were not updated: ' + fail(e), 'bad'); }
+  refresh();
+};
+$('set-treasury').onclick = async () => {
+  try {
+    const to = E.getAddress($('cur-treasury').value.trim()); await fresh(); const store = await storeContract();
+    await gasCheck(store.setTreasury.estimateGas(to)); log('Confirm the treasury change in your wallet…');
+    await (await store.setTreasury(to)).wait(); info.treasury = to; paintFacts(); log('Treasury changed: payments now go to ' + to, 'ok');
+  } catch (e) { log('Treasury was not changed: ' + fail(e), 'bad'); }
+};
+$('set-ref').onclick = async () => {
+  try {
+    const v = $('cur-ref').value.trim(), who = v ? E.getAddress(v) : E.ZeroAddress, bps = v ? Math.round(Number($('cur-bps').value) * 100) : 0;
+    if (!(bps >= 0 && bps <= 2000)) throw new Error('the share is 0 to 20%');
+    await fresh(); const store = await storeContract();
+    await gasCheck(store.setReferral.estimateGas(who, bps)); log('Confirm the referrer share in your wallet…');
+    await (await store.setReferral(who, bps)).wait(); info.ref = [who, bps]; paintFacts(); log(bps ? `Referrer share ${bps / 100}% on.` : 'Referrer share off.', 'ok');
+  } catch (e) { log('Not saved: ' + fail(e), 'bad'); }
+};
+
+/* ---------- new contract: own treasury, owner and referral signer, prices from the table ---------- */
+for (const b of document.querySelectorAll('[data-me]')) b.onclick = () => { if (account) $(b.dataset.me).value = account; else log('Connect a wallet first.', 'bad'); };
+async function deploy() {
+  const n = net();
+  try {
+    if (items.some(x => want(x) === null)) throw new Error('the price table has an error');
+    await fresh();
+    const treasury = E.getAddress($('treasury').value.trim()), owner = $('owner').value.trim() ? E.getAddress($('owner').value.trim()) : account;
+    const refV = $('refsigner').value.trim(), refSigner = refV ? E.getAddress(refV) : E.ZeroAddress, bps = refV ? Math.round(Number($('bps').value) * 100) : 0;
+    if (!(bps >= 0 && bps <= 2000)) throw new Error('the referrer share is 0 to 20%');
+    const decimals = await new E.Contract(n.usdg, ['function decimals() view returns (uint8)'], signer).decimals();
+    if (decimals !== 6n) throw new Error('USDG on this network reports ' + decimals + ' decimals, expected 6');
+    const a = await art(), factory = new E.ContractFactory(a.abi, a.bytecode, signer);
+    log('Confirm the contract deployment in your wallet…'); $('deploy').disabled = true;
+    const contract = await factory.deploy(n.usdg, treasury, owner, refSigner, bps);
+    log('Transaction sent, waiting for a block…'); await contract.waitForDeployment();
+    const address = await contract.getAddress(), todo = items.filter(x => want(x) > 0n);
+    let priced = false;
+    if (owner.toLowerCase() === account.toLowerCase() && todo.length) { await sendPrices(contract, todo); priced = true; }
+    const env = { DL_PAY_CHAIN_ID: n.chainId, DL_PAY_CHAIN_NAME: n.name.replace(/ \(test\)$/, ''), DL_PAY_RPC_URL: n.rpc, DL_PAY_PUBLIC_RPC_URL: n.rpc, DL_PAY_EXPLORER: n.explorer, DL_PAY_TOKEN: n.usdg, DL_PAY_STORE: address, DL_PAY_CONFIRMATIONS: n.confirmations };
+    $('env').textContent = Object.entries(env).map(([k, v]) => `${k}=${v}`).join('\n');
+    $('result').hidden = false;
+    $('result-text').innerHTML = `Contract deployed: <a class="mono" href="${n.explorer}/address/${address}" target="_blank" rel="noopener">${address}</a>. `
+      + (priced ? `Set ${todo.length} ${plural(todo.length, 'price', 'prices')}.` : owner.toLowerCase() !== account.toLowerCase() ? `The owner ${short(owner)} sets the prices: they should open this page, "Current store" tab.` : '');
+    $('store').value = address; $('store-hint').textContent = 'A store deployed just now. This site\'s server does not know it yet.';
+    for (const x of items) { x.chain = priced ? want(x) : 0n; x.draft = ''; }
+    log('Done. Copy the settings below for the server.', 'ok');
+  } catch (e) { log('Deployment failed: ' + fail(e), 'bad'); }
+  refresh();
+}
+$('deploy').onclick = deploy;
+
+/* ---------- tabs ---------- */
+function setMode(m) {
+  mode = m; $('tab-current').setAttribute('aria-selected', String(m === 'current')); $('tab-new').setAttribute('aria-selected', String(m === 'new'));
+  $('pane-current').hidden = m !== 'current'; $('pane-new').hidden = m !== 'new';
+  $('prices-sub').textContent = m === 'new'
+    ? 'Prices the new store starts with. Recommended by default; change any. 0 means the item is not for sale.'
+    : 'Enter your price in USDG. The recommended one is what the economy was built on; click it to fill it in. 0 takes an item off sale. The game sells at the contract\'s price and refreshes the shop within 30 seconds.';
+  log(''); refresh();
+}
+$('tab-current').onclick = () => { setMode('current'); if (signer && $('store').value.trim() && !info) load(); };
+$('tab-new').onclick = () => setMode('new');
+$('connect').onclick = connect; $('load').onclick = load;
+$('store').onchange = () => { info = null; for (const x of items) x.chain = null; $('facts').hidden = $('settings').hidden = true; if (signer) load(); else refresh(); };
+$('net').onchange = () => disconnect('Network changed: connect the wallet again.');
+$('wallet').onchange = () => disconnect('Wallet changed: connect it.');
+$('copy-env').onclick = async () => { try { await navigator.clipboard.writeText($('env').textContent); $('copy-env').textContent = 'Copied'; } catch { log('Could not copy: select the text by hand.', 'bad'); } };
+
+buildRows(); refresh();
+// The game server knows its store: network, address and its contract prices come from it before any wallet is connected.
+fetch('api/lab/pay/config').then(r => r.json()).then(r => {
+  server = r.ok && r.value.enabled ? r.value : null; if (!server) { $('store-hint').textContent = 'This site\'s server has no store configured: enter an address or deploy a new contract.'; return; }
+  const key = Object.keys(NETS).find(k => NETS[k].chainId === server.chainId); if (key) $('net').value = key;
+  if (!$('store').value) $('store').value = server.store;
+  if (server.referralSigner) { $('ref-from-server').hidden = false; $('ref-from-server').onclick = () => { $('refsigner').value = server.referralSigner; }; }
+  if (server.referralBps) $('bps').value = server.referralBps / 100;
+  if (!signer && server.items && server.pricesLive) { for (const x of items) if (server.items[x.key] != null) x.chain = BigInt(server.items[x.key]); refresh(); }
+}).catch(() => {});
+</script>
+</body>
+</html>

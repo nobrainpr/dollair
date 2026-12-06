@@ -1,0 +1,5 @@
+# Preserve exact imported source bytes on all systems.
+* -text
+*.png binary
+*.ogg binary
+*.wav binary

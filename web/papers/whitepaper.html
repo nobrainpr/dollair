@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en" data-title-en="DOLLAIR Whitepaper · the game, $DOLLAIR points and the store" data-desc-en="How DOLLAIR works: an AI lab on an island, a fixed pool of 100,000,000 $DOLLAIR points farmed by your lab's AI, and an open USDG store on Robinhood Chain.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#428dab">
+<title>DOLLAIR Whitepaper · the game, $DOLLAIR points and the store</title>
+<meta name="description" content="How DOLLAIR works: an AI lab on an island, a fixed pool of 100,000,000 $DOLLAIR points farmed by your lab's AI, and an open USDG store on Robinhood Chain.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DOLLAIR Whitepaper">
+<meta property="og:description" content="An AI lab on an island, a fixed pool of $DOLLAIR points and an open USDG store.">
+<meta property="og:image" content="/assets/app/icon-512.png">
+<link rel="icon" href="/assets/dollair-emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/papers/papers.css">
+<link rel="stylesheet" href="/landing/landing.css">
+<link rel="stylesheet" href="/landing/early-access.css">
+<script src="/voxel.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main"><span data-l="en">Skip to content</span></a>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="/" target="_self" aria-label="DOLLAIR"><img src="/assets/dollair-emblem.svg" alt="" width="40" height="40"><b>DOLLAIR</b></a>
+  <nav class="nav" aria-label="Main navigation" data-label-en="Main navigation">
+    <a href="/" target="_self"><px-icon name="home" size="18" aria-hidden="true"></px-icon><span data-l="en">Home</span></a>
+    <a href="/whitepaper" target="_self" aria-current="page"><px-icon name="album" size="18" aria-hidden="true"></px-icon><span data-l="en">Whitepaper</span></a>
+    <a href="/terms" target="_self"><px-icon name="pass" size="18" aria-hidden="true"></px-icon><span data-l="en">Terms</span></a>
+    <a href="/privacy" target="_self"><px-icon name="lock" size="18" aria-hidden="true"></px-icon><span data-l="en">Privacy</span></a>
+  </nav>
+  <a class="play" href="/play" target="_self" data-play><px-icon name="play" size="18" aria-hidden="true"></px-icon><span data-l="en">Play</span></a>
+</div></header>
+
+<div id="site-content">
+
+<div class="wrap">
+<details class="toc" open>
+  <summary><px-icon name="album" size="18"></px-icon><span>Contents</span></summary>
+  <ol></ol>
+  <div class="print"><button type="button" class="btn sm wide" data-print><span data-l="en">Save as PDF</span></button></div>
+</details>
+
+<main id="main" class="paper">
+  <div class="paper-head">
+    <div class="tile"><px-icon name="dollair" size="32"></px-icon></div>
+    <div>
+      <h1>DOLLAIR Whitepaper</h1>
+      <p><span data-l="en">The game, the $DOLLAIR points rules and the store · version 1.0 · 18 October 2026</span></p>
+    </div>
+  </div>
+  <div class="paper-body">
+
+
+<!-- ======================================================= EN ======================================================= -->
+<article data-l="en">
+  <div class="hero">
+    <div class="hero-art">
+      <iso-scene scene="campus" scale="2" fit></iso-scene>
+      <div class="cast" aria-hidden="true"><px-sprite name="tech" scale="3" emotion="happy"></px-sprite><px-sprite name="cat" scale="3"></px-sprite><px-sprite name="bot" scale="3" emotion="happy"></px-sprite></div>
+    </div>
+    <div>
+      <p class="lead">DOLLAIR is a browser game where you build your own AI lab on an island: place GPU racks, keep power and cooling in check, run shifts and train a model from a simple script all the way to ASI. The smarter your AI, the faster your lab farms <b>$DOLLAIR</b> points from one pool shared by every player.</p>
+      <ul class="meta"><li>Desktop and phone</li><li>Installs as an app</li><li>Wallet sign-in is a signature, not a payment</li></ul>
+    </div>
+  </div>
+
+  <div class="note"><px-icon name="lock" size="22"></px-icon><div><b>The short version</b><p>$DOLLAIR are in-game points. They have no monetary value: they cannot be bought, sold, transferred to another player or withdrawn. This paper describes the game and its rules and is not an offer of any financial product. See <a href="#en-legal">Important information</a>.</p></div></div>
+
+  <div class="stats">
+    <div class="stat"><i>Pool</i><strong>100,000,000</strong><span>points for everyone, never more</span></div>
+    <div class="stat"><i>Block</i><strong>60 s</strong><span>credited every minute</span></div>
+    <div class="stat"><i>Half-life</i><strong>120 days</strong><span>the stream halves every 120 days</span></div>
+    <div class="stat"><i>Cap</i><strong>20%</strong><span>of a block — the most one account gets</span></div>
+  </div>
+
+  <h2 id="en-about" data-toc="What DOLLAIR is"><span class="n">01</span>What DOLLAIR is</h2>
+  <p>DOLLAIR is an idle tycoon about the AI race. You play Pip the technician: walk around the island, step into the lab, build a GPU farm and grow it from a garage into a hyperscale data centre. Kelvin the cat, Mira at the shop and Beep the robot live nearby — hire Beep and it runs your shifts while you are away.</p>
+  <p>The game runs in the browser on desktop and phone, installs to the home screen like an app and needs no download. The whole game state lives on the server, so progress survives a reload and moves to another device with a one-time code.</p>
+  <div class="cards">
+    <div class="card"><px-icon name="home" size="26"></px-icon><h3>Island campus</h3><p>Lab, shop, warehouse, solar field, quest board and arena, all within a short walk.</p></div>
+    <div class="card"><px-icon name="chip" size="26"></px-icon><h3>The lab</h3><p>Six rooms from Garage to Hyperscale, six GPU generations, power and cooling units that visibly level up.</p></div>
+    <div class="card"><px-icon name="ai" size="26"></px-icon><h3>AI core</h3><p>Ten model levels from Script to ASI. The AI level sets how fast your lab farms $DOLLAIR.</p></div>
+    <div class="card"><px-icon name="trophy" size="26"></px-icon><h3>Camp and arena</h3><p>Raids from the camp on other players' labs: robots from the factory break the machines and take part of the CC they mined. Magic chess in the arena. No money.</p></div>
+  </div>
+
+  <h2 id="en-loop" data-toc="Game loop"><span class="n">02</span>Game loop</h2>
+  <ol class="steps">
+    <li><div><b>Build the farm.</b> Place racks and GPUs of six generations, from a gaming card to a wafer-scale chip. GPU compute earns CC and trains the AI.</div></li>
+    <li><div><b>Run shifts.</b> On a shift racks run at full power (income ×5) and the AI learns. A shift lasts 4 real minutes: the game runs at "1 minute = 1 game hour".</div></li>
+    <li><div><b>Keep power and cooling.</b> Every GPU needs kilowatts and its heat must go. With 25%+ spare cooling overheats are rare; an alarmed rack is fixed with a quick mini-game.</div></li>
+    <li><div><b>Grow the lab.</b> Each new room means more floor and a new GPU generation. Nine starter goals and a daily reward in the mailbox (50 CC once a day) pace the climb.</div></li>
+    <li><div><b>Come back morning and evening.</b> While you are away the lab keeps working for up to 12 real hours, slower than in play. Beep keeps shifts running and fixes racks even offline.</div></li>
+  </ol>
+  <p>A new player starts with 300 CC and places the first rack and GPU personally; a short on-screen guide walks through it.</p>
+
+  <h2 id="en-currencies" data-toc="Three currencies"><span class="n">03</span>Three currencies and how they differ</h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th></th><th>What it is</th><th>Where it comes from</th><th>What it is for</th><th>Withdrawal</th></tr></thead>
+    <tbody>
+      <tr><td><b>CC</b></td><td data-label="What it is">The farm's in-game currency</td><td data-label="Where it comes from">Rack income, goals, the mailbox</td><td data-label="What it is for">GPUs, racks, power, cooling, rooms</td><td data-label="Withdrawal">No</td></tr>
+      <tr><td><b>$DOLLAIR</b></td><td data-label="What it is">Points from the shared pool</td><td data-label="Where it comes from">Farmed by your lab's AI once you sign in with a wallet</td><td data-label="What it is for">A record of your share of the pool; not spent, not exchanged</td><td data-label="Withdrawal">No</td></tr>
+      <tr><td><b>USDG</b></td><td data-label="What it is">Paxos's US-dollar stablecoin in your wallet</td><td data-label="Where it comes from">Your wallet; DOLLAIR does not sell or issue USDG</td><td data-label="What it is for">Buying shop items</td><td data-label="Withdrawal">Stays with you: the game never holds your USDG</td></tr>
+    </tbody>
+  </table></div>
+  <p>USDG plays no part in the arena: raids take only CC. See <a href="#en-arena">Raids and arena</a>.</p>
+
+  <h2 id="en-pool" data-toc="$DOLLAIR points"><span class="n">04</span>$DOLLAIR points: one pool for everyone</h2>
+  <p>DOLLAIR never "prints" points. The pool was created once: <b>100,000,000 $DOLLAIR</b>. No new points appear, and the rules contain no separate allocations — every point leaves the pool only through blocks, under the same rules for everyone.</p>
+
+  <h3>Blocks and a shrinking stream</h3>
+  <p>Every 60 seconds the server closes a block. A block releases a slice of what is left: <code>release = remaining × (1 − e<sup>−λ·60</sup>)</code>, where <code>λ = ln 2 / 120 days</code>. The stream therefore shrinks smoothly and halves every 120 days. More players do not speed it up — they split the same stream. Whatever nobody asks for in a block stays in the pool and extends the stream.</p>
+  <figure class="chart" data-chart="emission" data-l="en">
+    <figcaption>Share of the pool released by day N if every block is fully claimed<span>Move along the chart to see the stream and the account cap on that day. In reality part of each release stays in the pool, so the curve runs lower.</span></figcaption>
+    <div class="plot"></div>
+  </figure>
+  <div class="tbl"><table class="sched">
+    <thead><tr><th>Day</th><th class="num">Released, max</th><th class="num">Stream per second</th><th class="num">Stream per day</th><th class="num">Account cap</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="num">0%</td><td class="num">6.69</td><td class="num">577,623</td><td class="num">1.34/s</td></tr>
+      <tr><td>30</td><td class="num">15.9%</td><td class="num">5.62</td><td class="num">485,721</td><td class="num">1.12/s</td></tr>
+      <tr><td>120</td><td class="num">50.0%</td><td class="num">3.34</td><td class="num">288,811</td><td class="num">0.67/s</td></tr>
+      <tr><td>365</td><td class="num">87.9%</td><td class="num">0.81</td><td class="num">70,147</td><td class="num">0.16/s</td></tr>
+      <tr><td>730</td><td class="num">98.5%</td><td class="num">0.10</td><td class="num">8,519</td><td class="num">0.02/s</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Your lab's AI does the farming</h3>
+  <p>In every block an account asks for points at its AI's rate. The model level sets the rate, which grows smoothly within a level towards the next one. Off a shift the lab asks for 20% of that rate.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>AI level</th><th>On a shift, $DOLLAIR/s</th><th class="num">Off a shift</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Script</td><td><div class="bar-cell"><span style="width:1%"></span><em>0.01</em></div></td><td class="num">0.002</td></tr>
+      <tr><td>2 · Classifier</td><td><div class="bar-cell"><span style="width:2%"></span><em>0.03</em></div></td><td class="num">0.006</td></tr>
+      <tr><td>3 · Chatbot</td><td><div class="bar-cell"><span style="width:4%"></span><em>0.06</em></div></td><td class="num">0.012</td></tr>
+      <tr><td>4 · Language model</td><td><div class="bar-cell"><span style="width:7.5%"></span><em>0.12</em></div></td><td class="num">0.024</td></tr>
+      <tr><td>5 · Multimodal model</td><td><div class="bar-cell"><span style="width:12.5%"></span><em>0.20</em></div></td><td class="num">0.04</td></tr>
+      <tr><td>6 · AI agent</td><td><div class="bar-cell"><span style="width:20%"></span><em>0.32</em></div></td><td class="num">0.064</td></tr>
+      <tr><td>7 · Autonomous researcher</td><td><div class="bar-cell"><span style="width:31%"></span><em>0.50</em></div></td><td class="num">0.10</td></tr>
+      <tr><td>8 · AGI</td><td><div class="bar-cell"><span style="width:47%"></span><em>0.75</em></div></td><td class="num">0.15</td></tr>
+      <tr><td>9 · Superintelligence prototype *</td><td><div class="bar-cell"><span style="width:69%"></span><em>1.10</em></div></td><td class="num">0.22</td></tr>
+      <tr><td>10 · ASI *</td><td><div class="bar-cell"><span style="width:100%"></span><em>1.60</em></div></td><td class="num">0.32</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">* Without the Interconnect fabric upgrade the AI stops at AGI. It is sold separately in the shop and is included in the Data centre pack.</p>
+  <p><b>Hardware adds on top.</b> Farm compute adds a bonus that grows with the square of the AI level and the logarithm of compute: up to +50% at ASI with 10 million CP or more, about +30% at AGI. At early levels hardware adds almost nothing — a new account with an expensive farm still starts at Script and must train its AI on shifts.</p>
+
+  <h3>How a block is split</h3>
+  <ul>
+    <li>If all requests together fit into the block's release, everyone receives their full request.</li>
+    <li>If they ask for more, everyone receives <b>the same fraction</b> of their request.</li>
+    <li><b>Account cap:</b> one account receives at most 20% of a block's release (about 1.34 per second now; the cap falls with the stream). What a capped account cannot take goes to the others at one equal fraction, or stays in the pool.</li>
+  </ul>
+
+  <h3>Friends come out of the same pool</h3>
+  <p>An inviter gets +10% of each qualified friend's rate, never more than their own rate and within their cap. The bonus comes out of the same block — not on top and not at the friend's expense: the friend's own farming does not shrink. A friend counts after signing in with a wallet and finishing three goals; only new accounts (first 72 hours) can join by a link, and invite rings are refused.</p>
+  <p>With the new store contract an inviter also receives 10% of a qualified friend's USDG purchases, with no limit: the contract sends the share to the inviter's wallet in the same transaction, the rest to the treasury. The share starts after the inviter's own USDG purchase. The server signs who invited whom for every order, so a buyer cannot name their own wallet as the inviter. The game shows this share only while the store pays it.</p>
+
+  <h3>Who farms</h3>
+  <p>Only accounts signed in with a wallet farm points, at the game's normal pace. Guests play without limits but do not farm; after a wallet sign-in farming starts from the next block, with nothing credited for guest time. When this rule arrived (16 October 2026), points guests had collected before were returned to the pool. Resetting farm progress does not reset the $DOLLAIR balance.</p>
+
+  <h3>Why one player cannot take the pool</h3>
+  <p>We run the pool rules through a model built on the real distribution code (hourly blocks, one year of play):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Scenario over a year</th><th class="num">Share of the pool taken by the "whale"</th></tr></thead>
+    <tbody>
+      <tr><td>One ASI lab around the clock, no other players</td><td class="num">≈ 34% (≈ 74% without the cap)</td></tr>
+      <tr><td>The same lab among 500 regular players</td><td class="num">≈ 7.8%</td></tr>
+      <tr><td>100 fresh multi-accounts among 500 players (all together)</td><td class="num">≈ 3.4%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">These are model scenarios used to test the rules, not a forecast.</p>
+
+  <div class="note lilac"><px-icon name="dollair" size="22"></px-icon><div><b>What $DOLLAIR points are — and are not</b>
+    <p>Points are an in-game score inside DOLLAIR. They have no monetary value. They cannot be bought for any money, sold, transferred or gifted to another account, withdrawn, or exchanged for money, cryptocurrency or any other property. They are not a cryptocurrency, crypto-asset, digital currency, security, e-money or any other financial instrument.</p>
+    <p>Points give no right to income, a share, a payout or any future reward, and we promise none. The pool rules may change — we announce changes in the game. Points obtained in breach of the <a href="/terms">Terms</a> (bots, multi-accounting, errors) may be removed.</p></div></div>
+
+  <h2 id="en-store" data-toc="Store and USDG"><span class="n">05</span>Store and USDG</h2>
+  <p>The game is free to play. Shop items — packs, lab upgrades, Beep the robot and outfits — are optional and paid in <b>USDG</b> (Global Dollar), a US-dollar stablecoin issued by Paxos. Prices in dollars do not swing with crypto markets. Payment goes from your wallet on <b>Robinhood Chain</b> through an open store contract.</p>
+  <h3>How a purchase works</h3>
+  <ol class="steps">
+    <li><div><b>Order.</b> The server opens an order: a random number bound to your account and one item.</div></li>
+    <li><div><b>One transaction.</b> Your wallet signs a permit for exactly the item's price and sends one transaction to the contract. Wallets without permit approve first, then buy.</div></li>
+    <li><div><b>Funds go straight to the treasury.</b> The contract moves USDG directly from the buyer to the project treasury and records a <code>Purchased</code> event. The contract never holds player funds.</div></li>
+    <li><div><b>Delivery.</b> After a few network confirmations the server sees the event, checks store, order, item and amount, and grants the item once. The purchase and its transaction appear in My purchases.</div></li>
+  </ol>
+  <p>Contract guarantees: an order can be paid only once; the buyer sets a maximum amount, so a price change can never take more; a front-run permit does not block the purchase. The contract owner can set prices, change the treasury address, pause the store and return tokens sent to the contract by mistake; ownership moves in two steps.</p>
+  <div class="addr">
+    <div><span>Network</span><code>Robinhood Chain · chain id 4663</code><a class="x" href="https://robinhoodchain.blockscout.com/" target="_blank" rel="noopener">Explorer ↗</a></div>
+    <div><span>Store contract</span><code>0x9d11bcB1AF5C45C6a2C2740ba2491C7DF1965875</code><a class="x" href="https://robinhoodchain.blockscout.com/address/0x9d11bcB1AF5C45C6a2C2740ba2491C7DF1965875" target="_blank" rel="noopener">Open ↗</a><button type="button" class="btn sm mint" data-copy="0x9d11bcB1AF5C45C6a2C2740ba2491C7DF1965875">Copy</button></div>
+    <div><span>Project treasury</span><code>0x1A512182601Af522851Df114Df831CC814c4075d</code><a class="x" href="https://robinhoodchain.blockscout.com/address/0x1A512182601Af522851Df114Df831CC814c4075d" target="_blank" rel="noopener">Open ↗</a><button type="button" class="btn sm mint" data-copy="0x1A512182601Af522851Df114Df831CC814c4075d">Copy</button></div>
+    <div><span>USDG on Robinhood Chain</span><code>0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168</code><a class="x" href="https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168" target="_blank" rel="noopener">Open ↗</a><button type="button" class="btn sm mint" data-copy="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">Copy</button></div>
+  </div>
+  <p class="small">Check the addresses before paying. The buyer pays the network fee (gas in ETH on Robinhood Chain). Blockchain transactions cannot be reversed.</p>
+
+  <h3>Catalogue</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>What you get</th><th class="num">USDG</th></tr></thead>
+    <tbody>
+      <tr><td><b>Garage startup pack</b></td><td>2 × Pro GPU (lv 5), Basement room, 2,000 CC</td><td class="num">4.99</td></tr>
+      <tr><td><b>Laboratory pack</b></td><td>2 × Server GPU (lv 5), Warehouse room, liquid cooling, 20,000 CC</td><td class="num">19.99</td></tr>
+      <tr><td><b>Data centre pack</b></td><td>2 × AI accelerator (lv 5), Micro DC, direct-to-chip cooling, Interconnect fabric, 150,000 CC</td><td class="num">49.99</td></tr>
+      <tr><td><b>Founder Pack</b></td><td>250 accounts in total (earlier Hyperscaler buyers included). 8× supernode (lv 3), Data Centre room, PPA tariff, 1,000,000 CC, Founder outfit, badge and a place on the Founder Wall</td><td class="num">99.99</td></tr>
+      <tr><td><b>Genesis Lab</b></td><td>30 accounts in total. Everything in the Founder Pack, the Genesis outfit, the Genesis badge and the permafrost base</td><td class="num">199.99</td></tr>
+      <tr><td><b>Permafrost base</b></td><td>A second site on the campus: up to 8 racks on wind turbines with free unlimited power, no cooling, no overheats and no wear; three looks to switch for free. One purchase, forever; included with Genesis Lab</td><td class="num">99.99</td></tr>
+      <tr><td><b>Limited GPU series S1</b></td><td>A numbered GPU of the best tier your room allows, +20% compute at the same power, at the level of your best GPU (at least 5). 500 units in total, up to 3 per account, sold until they run out; kept on a progress reset</td><td class="num">9.99</td></tr>
+      <tr><td><b>Interconnect fabric</b></td><td>The AI grows past AGI, to Superintelligence prototype and ASI</td><td class="num">9.99</td></tr>
+      <tr><td><b>Shift automation</b></td><td>+4 game hours to every shift</td><td class="num">4.99</td></tr>
+      <tr><td><b>Training accelerator</b></td><td>Legacy accelerator: AI training ×1.5 for 24 game hours. Existing purchases and rewards stay; the new variants below use real hours</td><td class="num">0.99</td></tr>
+<tr><td><b>Training ×1.5 · 1 h</b></td><td>1 real hours of training ×1.5 during shifts; time passes offline too, repeats extend time without multiplying the effect</td><td class="num">0.99</td></tr>
+<tr><td><b>Training ×1.5 · 6 h</b></td><td>6 real hours of training ×1.5 during shifts; time passes offline too, repeats extend time without multiplying the effect</td><td class="num">4.99</td></tr>
+<tr><td><b>Training ×1.5 · 12 h</b></td><td>12 real hours of training ×1.5 during shifts; time passes offline too, repeats extend time without multiplying the effect</td><td class="num">8.99</td></tr>
+<tr><td><b>Training ×1.5 · 24 h</b></td><td>24 real hours of training ×1.5 during shifts; time passes offline too, repeats extend time without multiplying the effect</td><td class="num">14.99</td></tr>
+<tr><td><b>Raid shield · 6 h</b></td><td>Blocks new attacks and revenge for 6 real hours; does not cancel an attack already started. Your first robot or EMP against a player removes it after confirmation; bots and practice do not. Repeats extend time</td><td class="num">1.99</td></tr>
+<tr><td><b>Raid shield · 12 h</b></td><td>Blocks new attacks and revenge for 12 real hours; does not cancel an attack already started. Your first robot or EMP against a player removes it after confirmation; bots and practice do not. Repeats extend time</td><td class="num">2.99</td></tr>
+<tr><td><b>Raid shield · 24 h</b></td><td>Blocks new attacks and revenge for 24 real hours; does not cancel an attack already started. Your first robot or EMP against a player removes it after confirmation; bots and practice do not. Repeats extend time</td><td class="num">4.99</td></tr>
+<tr><td><b>Shield bundles</b></td><td>Choose 1–30 shields in one purchase. Total price is the unit price above × quantity, without a discount; 24 hours × 30 = 30 days for 149.70 USDG at the listed prices. Bought shields wait in the warehouse. Use one or activate the entire stack together; time extends any active shield and passes offline. Available bundles and current prices are shown in the shop</td><td class="num">Unit price × quantity</td></tr>
+<tr><td><b>Instant army</b></td><td>The factory finishes its whole robot queue at once; with an empty queue it waits in stock. Raids have no daily limit — the factory sets the pace. Defender loss limits stay unchanged</td><td class="num">0.99</td></tr>
+      <tr><td><b>CC kit</b></td><td>Instant CC worth 12 hours of shift income; can be bought again</td><td class="num">9.99</td></tr>
+      <tr><td><b>Season pass</b></td><td>21 days, 15 levels. The free track (CC and training boosts) is open to everyone. Premium gives game items: free rack, GPU, robot and defence levels within their caps, robot colours, a level step, slots, +10% capacity, paid-wheel spins, an outfit and the Beep helper robot; one the player cannot use pays CC instead. Buying adds no XP; already-earned levels also unlock their Premium rewards within that season.</td><td class="num">9.99</td></tr>
+      <tr><td><b>Beep helper robot</b></td><td>Runs shifts and repairs; includes 7 real days of service, then manual renewal</td><td class="num">20.00</td></tr>
+      <tr><td><b>Repair all racks</b></td><td>Every broken or worn rack is repaired at once, without walking to it. Kept in the warehouse until you use it; the same repair also costs the sum of the usual prices in CC</td><td class="num">0.25</td></tr>
+      <tr><td><b>Starter offer</b></td><td>Training accelerator, +1 rack slot, +2 power slots and one Repair all racks — 3.22 if bought separately. Once per account, opens after your first overheat repair</td><td class="num">0.99</td></tr>
+      <tr><td><b>First wheel spin</b></td><td>Once per account: one Premium wheel spin that always gives +1 rack slot</td><td class="num">0.10</td></tr>
+      <tr><td><b>Wheel spin</b></td><td>One Premium wheel spin; chances in Fortune wheels below</td><td class="num">1.00</td></tr>
+      <tr><td><b>Wheel spins ×10</b></td><td>Ten Premium wheel spins, one of them Epic or better</td><td class="num">9.00</td></tr>
+      <tr><td><b>Outfits</b></td><td>Graphite · Amber · Aurora — looks only</td><td class="num">1.99 · 1.49 · 2.99</td></tr>
+      <tr><td><b>Levels 10 · 20 · 30 · 40 · 50</b></td><td>Everything up to level 9 is free. Each next round level opens at once for all GPUs, all racks (they stop at 25), all power or all cooling units — per type, in order, forever</td><td class="num">0.99 · 1.99 · 2.99 · 3.99 · 4.99</td></tr>
+      <tr><td><b>Building slots</b></td><td>Free per room: 2–8 racks and 4–14 power and cooling units each (bigger rooms hold more). A purchase adds +1 rack, +2 power or +2 cooling slots for good, every pack adds +1/+2/+2; can be bought again</td><td class="num">0.99</td></tr>
+      <tr><td><b>Robot colour</b></td><td>Silver, gold and black for one robot type, in order: they open its levels 4–6, 7–9 and 10–12; the levels themselves cost CC at the factory</td><td class="num">0.99 · 2.99 · 4.99</td></tr>
+      <tr><td><b>Power / cooling capacity</b></td><td>+10%, +20%, +30% to every power or cooling unit, forever, in order</td><td class="num">1.99 · 2.99 · 3.99</td></tr>
+    </tbody>
+  </table>
+  <p>A new Beep purchase includes 7 real days of service. When service expires you keep the robot, but automation pauses. Renew manually in your owned Beep window; there are no automatic charges and unused time carries over. Repairs spend CC separately. Existing owners and purchase orders opened before this service update retain lifetime service.</p></div>
+  <p>Each pack can be bought once per account. $DOLLAIR points are never sold in the shop. Items speed up the lab (hardware, rooms, training) and can therefore indirectly affect the farming rate — but points still have to be earned on shifts, and the 20% block cap is the same for everyone. Purchased items are a right to use digital content in the game; purchase and refund terms are in the <a href="/terms#en-t-purchases">Terms of Use</a>.</p>
+
+
+  <h3 id="en-wheel">Fortune wheels</h3>
+  <p>Both wheels give game items only: never $DOLLAIR, USDG or anything that can be cashed out. The server decides every spin with its own random numbers; the wheel in the game only shows the result. A sector's size on the wheel is not its chance — the chances are these, and the game shows the same table next to the wheel.</p>
+  <p><b>Free wheel.</b> One free spin each UTC day (the day changes at 00:00 UTC; a progress reset keeps the day's spin used).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Prize</th><th>Rarity</th><th class="num">Chance</th></tr></thead>
+    <tbody>
+      <tr><td>CC · 0.5 h of shift income (at least 50)</td><td>Common</td><td class="num">30.00%</td></tr>
+      <tr><td>CC · 1 h of shift income (at least 100)</td><td>Common</td><td class="num">25.00%</td></tr>
+      <tr><td>CC · 3 h of shift income (at least 300)</td><td>Common</td><td class="num">12.00%</td></tr>
+      <tr><td>Raid shield · 2 h (wheel only)</td><td>Common</td><td class="num">8.00%</td></tr>
+      <tr><td>Training ×1.5 · 30 min (wheel only)</td><td>Common</td><td class="num">5.00%</td></tr>
+      <tr><td>Repair all racks</td><td>Common</td><td class="num">5.00%</td></tr>
+      <tr><td>Training ×1.5 · 1 h</td><td>Rare</td><td class="num">5.00%</td></tr>
+      <tr><td>Instant army (Training 1 h before the arena opens)</td><td>Rare</td><td class="num">4.00%</td></tr>
+      <tr><td>Raid shield · 6 h</td><td>Rare</td><td class="num">3.00%</td></tr>
+      <tr><td>+1 rack slot</td><td>Rare</td><td class="num">1.50%</td></tr>
+      <tr><td>+2 power or +2 cooling slots</td><td>Rare</td><td class="num">1.00%</td></tr>
+      <tr><td>An outfit you do not own</td><td>Epic</td><td class="num">0.40%</td></tr>
+      <tr><td>Training ×1.5 · 6 h</td><td>Epic</td><td class="num">0.10%</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Premium wheel.</b> A spin costs 1.00 USDG, ten spins 9.00. The very first spin of an account costs 0.10 and always gives +1 rack slot (+2 power, then +2 cooling slots when rack slots are full). Bought spins wait until you use them and survive a progress reset. The 10th spin in a row without an Epic or better prize gives an Epic or better prize, so ten spins always hold one; Genesis Lab has no guarantee.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Prize</th><th>Rarity</th><th class="num">Chance</th></tr></thead>
+    <tbody>
+      <tr><td>Training ×1.5 · 1 h</td><td>Common</td><td class="num">18.00%</td></tr>
+      <tr><td>Instant army (Training 1 h before the arena opens)</td><td>Common</td><td class="num">14.00%</td></tr>
+      <tr><td>Raid shield · 6 h</td><td>Common</td><td class="num">14.00%</td></tr>
+      <tr><td>CC · 3 h of shift income (at least 300)</td><td>Common</td><td class="num">14.00%</td></tr>
+      <tr><td>+1 rack slot</td><td>Rare</td><td class="num">8.00%</td></tr>
+      <tr><td>+2 power slots</td><td>Rare</td><td class="num">5.00%</td></tr>
+      <tr><td>+2 cooling slots</td><td>Rare</td><td class="num">5.00%</td></tr>
+      <tr><td>Training ×1.5 · 6 h</td><td>Rare</td><td class="num">4.00%</td></tr>
+      <tr><td>Raid shield · 24 h</td><td>Rare</td><td class="num">4.00%</td></tr>
+      <tr><td>An outfit you do not own</td><td>Rare</td><td class="num">4.00%</td></tr>
+      <tr><td>Your next level step (GPU, racks, power or cooling)</td><td>Epic</td><td class="num">4.00%</td></tr>
+      <tr><td>Your next power or cooling capacity step</td><td>Epic</td><td class="num">2.50%</td></tr>
+      <tr><td>Your next robot colour</td><td>Epic</td><td class="num">1.50%</td></tr>
+      <tr><td>Training ×1.5 · 24 h</td><td>Epic</td><td class="num">0.50%</td></tr>
+      <tr><td>Beep helper robot</td><td>Legendary</td><td class="num">0.40%</td></tr>
+      <tr><td>Season pass</td><td>Legendary</td><td class="num">0.40%</td></tr>
+      <tr><td>Interconnect fabric</td><td>Legendary</td><td class="num">0.25%</td></tr>
+      <tr><td>Shift automation</td><td>Legendary</td><td class="num">0.25%</td></tr>
+      <tr><td>Permafrost base</td><td>Legendary</td><td class="num">0.10%</td></tr>
+      <tr><td>Genesis Lab (outside its 30-account limit)</td><td>Mythic</td><td class="num">0.10%</td></tr>
+    </tbody>
+  </table></div>
+  <p>A prize you can no longer use (a level step you own, full slots, an outfit or robot you have) is never given: its chance goes to the other prizes of the same rarity, so each rarity's total stays as above. If you already own Genesis Lab, its sector gives the Legend outfit, and then 1,000,000 CC with 24 h of Training ×1.5.</p>
+
+  <h2 id="en-arena" data-toc="Raids and arena, no money"><span class="n">06</span>Raids and arena, no money</h2>
+  <p>The factory, the camp and the arena open when your AI reaches Chatbot. There are no stakes and no money here: neither USDG nor $DOLLAIR is ever at stake.</p>
+  <h3>Factory and camp</h3>
+  <p>On the east islet over the bridge the factory builds robots in real time, even while you are away: an army place takes 40 seconds. Ready robots wait in the camp (20 places and 4 more per AI level). A raid takes the whole camp; the survivors and those never landed come back, the broken ones do not. There is no daily raid limit: the factory sets the pace.</p>
+  <p>Fighters: the mini-bot (a swarm that robs racks), the radio operator (radio waves over a cell), the pot-bellied bulldozer (a tank) and the drone (flies at the defences), plus the EMP, a pulse that switches the defences off for a few seconds. Robot levels cost CC up to your AI level + 3, each adds 7% strength and damage; every three levels a robot changes colour — rusty, silver, gold, black — and each new colour opens for USDG per type. Every fighter and every machine has a card with its strength, damage and radius.</p>
+  <h3>How a raid works</h3>
+  <ol class="steps">
+    <li><div><b>The search.</b> «Attack» finds a farm within ±30% of your power and with close cups; while scouting, «Next base» swaps it for another for a few CC. When no player farm is available, the server offers the bot farms.</div></li>
+    <li><div><b>Breaking into the lab.</b> The battlefield is the defender's lab as they laid it out: cooling freezes robots, power zaps them, Pip guards by the terminal. Racks are the safes with the loot, each of their levels adds 15% strength. Up to 30 seconds of free scouting, then a 90-second battle; a machine at half strength smokes, a broken one is a pile of scrap.</div></li>
+    <li><div><b>Stars and loot.</b> A star for 50% of the machines broken, for the AI core and for 100%. The loot is up to 5% of the CC the farm mined itself and still holds: 80% of it by the share of racks broken and 20% for the AI core. Bought and gifted CC cannot be taken.</div></li>
+    <li><div><b>Cups and leagues.</b> A raid on a player puts cups at stake: 3★ win the whole offer (about 30, more against a stronger farm), each star a third of it, and at 0★ the raider loses cups; the defender gets the other side. Leagues: Rusty, Silver, Gold, Black and Legend.</div></li>
+    <li><div><b>Revenge.</b> A raided player sees who came and may answer with one raid within 24 hours.</div></li>
+  </ol>
+  <p>Defender limits: one farm once a day; a farm that lost a star or more is shielded for 4 hours; a farm loses at most 15% of its mined CC a day; newcomers are safe for three days and until AI level 3, unless they raid themselves.</p>
+  <h3>Magic chess</h3>
+  <p>The arena is an auto-chess of the same robots. Each round you buy robots from a shop of five for the run's coins (rusty 1, silver 2, gold 3, black 4), three alike merge into one with a star, you place them on your half of a 7×8 board — and the fight goes on its own against another player's board of the same round. A lost round costs health; the run ends at zero or after round 15. Nothing is staked: a run is free, won rounds in the first five runs of a day pay CC, and runs move the chess rating.</p>
+  <p>Fair play: the server runs the battle and applies landings at its own tick, and an abandoned raid is played out by the robots already landed. The raid key is revealed after the battle and checked against the commitment shown before it. The server rolls the chess shop and picks the opponent; the fight itself has no luck.</p>
+
+  <h2 id="en-tech" data-toc="Technology and security"><span class="n">07</span>Technology and security</h2>
+  <div class="cards">
+    <div class="card"><px-icon name="lock" size="26"></px-icon><h3>The server is the source of truth</h3><p>The server runs the economy. The browser shows a snapshot and sends the player's intents; no number is decided on the client.</p></div>
+    <div class="card"><px-icon name="eth" size="26"></px-icon><h3>Sign-in by signature</h3><p>Your wallet signs a message to prove the address. The signature never authorises a payment or a transaction and gives no access to funds.</p></div>
+    <div class="card"><px-icon name="usdg" size="26"></px-icon><h3>Payments checked on-chain</h3><p>An item is granted only for a contract event with enough confirmations. The server never trusts what the browser says about a payment.</p></div>
+    <div class="card"><px-icon name="check" size="26"></px-icon><h3>Minimal data</h3><p>No email, name, phone, third-party analytics or ad trackers. Details in the <a href="/privacy">Privacy Policy</a>.</p></div>
+  </div>
+  <p>Abuse protection: request rate limits, bot checks in the arena, referral restrictions and the account cap in the pool. Updates go to a test island first, with a backup and a dry run of every save on a copy of the database.</p>
+
+  <h2 id="en-partners" data-toc="Partners and investors"><span class="n">08</span>Partners and investors</h2>
+  <p>We are open to conversations with publishers, platforms, communities and investors. Here is what we think makes DOLLAIR a strong product:</p>
+  <div class="cards">
+    <div class="card"><h3>A fantasy everyone gets</h3><p>Your own AI lab and the road from a garage to ASI — a theme everyone understands today.</p></div>
+    <div class="card"><h3>No inflation</h3><p>A fixed pool, a shrinking stream and an account cap: points are not diluted by endless emission.</p></div>
+    <div class="card"><h3>A fair farm</h3><p>Points cannot be bought; a trained AI sets the rate. That keeps players, not only payers.</p></div>
+    <div class="card"><h3>Verifiable revenue</h3><p>Every sale goes through one public contract straight to the treasury — revenue can be checked on-chain without our reports.</p></div>
+    <div class="card"><h3>Low entry barrier</h3><p>A browser or a phone app, guest play without a wallet, a signature instead of registration.</p></div>
+    <div class="card"><h3>Built-in growth</h3><p>Referrals from the same pool, a daily reward, raids with revenge and morning-and-evening sessions.</p></div>
+  </div>
+  <h3>Revenue model</h3>
+  <p>Sales of optional items for USDG: one-time packs and upgrades, repeatable consumables (training accelerator, CC kit) and cosmetics. Settlement is instant and in a dollar stablecoin, with no currency risk.</p>
+  <p>For partnerships and investment discussions: <a href="mailto:dollairapp@proton.me">dollairapp@proton.me</a>.</p>
+  <div class="note coral"><px-icon name="lock" size="22"></px-icon><div><p>This section describes the product. It is not an offer to sell or a solicitation to buy securities, shares, loans, points or any other financial instruments, is not investment advice and contains no promise of returns. Any investment relationship is possible only under separate written agreements and in compliance with applicable law, including investor eligibility requirements.</p></div></div>
+
+  <h2 id="en-roadmap" data-toc="Roadmap"><span class="n">09</span>Roadmap</h2>
+  <h3>Done · October 2026</h3>
+  <ul>
+    <li>Island campus, six-room lab, shop, warehouse, arena; desktop, phone and install as an app.</li>
+    <li>USDG store on Robinhood Chain with delivery by contract event and a purchase history.</li>
+    <li>Shared $DOLLAIR pool: farming by AI level, a 20% account cap, referrals from the same pool.</li>
+    <li>Arena raids: CC loot, shields, revenge and newcomer protection, no money.</li>
+    <li>Wallet sign-in with a choice of installed wallets; moving a game to another device by code.</li>
+  </ul>
+  <h3 id="en-prizes">Early Access · prizes for top players</h3>
+  <p>At the end of Early Access the best players in several categories get prizes in <b>USDG</b>: the season XP board, raid cups, the magic chess rating and other categories we will name before the end. The prize fund is a part of the USDG that players spend in the store during Early Access. The exact amounts, the shares of each category and the number of prize places will be announced later.</p>
+  <p>Places come from play: purchases give no place on any board. Prizes are paid to the wallet the account signs in with, so a guest account has to link a wallet to receive one. Multi-accounting and other breaches of the <a href="/terms">Terms of Use</a> remove an account from the prize list.</p>
+  <h3>Next · areas of work</h3>
+  <ul>
+    <li>Mobile wallets via WalletConnect.</li>
+    <li>Protecting the pool against multi-accounting.</li>
+    <li>New lab mechanics and GPU collections.</li>
+  </ul>
+  <p class="small">The roadmap is a plan, not a commitment. Scope and timing may change.</p>
+
+  <h2 id="en-legal" data-toc="Important information"><span class="n">10</span>Important information</h2>
+  <p><b>Purpose.</b> This whitepaper describes the DOLLAIR game and the rules of its in-game economy as of the version date. It is not a prospectus, not an offer of securities or other financial instruments, and not investment, financial, tax or legal advice. It is not a crypto-asset white paper under Regulation (EU) 2023/1114 (MiCA) and has not been reviewed or approved by any regulator.</p>
+  <p><b>Points.</b> $DOLLAIR points are an in-game score with no monetary value (see section 4). "Mining", "farming" and "hashrate" in DOLLAIR are game terms: the lab performs no blockchain computation and mines no cryptocurrency.</p>
+  <p><b>Blockchain risks.</b> Blockchain transactions cannot be reversed. You are responsible for your wallet, seed phrase and keys; we never ask for them. Purchases depend on Robinhood Chain, your wallet and RPC providers, none of which we control. Smart contracts may contain bugs. The value and redemption of USDG depend on its issuer (Paxos) and are not guaranteed by us.</p>
+  <p><b>Forward-looking statements.</b> Plans and areas of work reflect the team's current intentions and may not happen.</p>
+  <p><b>Trademarks.</b> Robinhood, Robinhood Chain, Paxos, USDG and Global Dollar belong to their owners. DOLLAIR is not affiliated with, sponsored or endorsed by them; their names are used only to describe the network and the means of payment.</p>
+  <p><b>Access.</b> The service is for people aged 18 or over. You are responsible for complying with the laws of your country, including tax laws. The service is not available to sanctioned persons or where it is prohibited.</p>
+  <p><b>Changes and precedence.</b> The current version is always on this page. If it differs from the <a href="/terms">Terms of Use</a>, the Terms prevail.</p>
+  <p><b>Contact.</b> The DOLLAIR team · <a href="mailto:dollairapp@proton.me">dollairapp@proton.me</a></p>
+</article>
+
+  </div>
+</main>
+</div>
+
+<footer class="foot">
+  <span>© 2026 <span data-l="en">The DOLLAIR team</span></span>
+  <a href="/terms"><span data-l="en">Terms of Use</span></a>
+  <a href="/privacy"><span data-l="en">Privacy Policy</span></a>
+  <a href="mailto:dollairapp@proton.me">dollairapp@proton.me</a>
+  <span class="sp"></span>
+  <a class="noprint" href="/play" target="_self" data-play><span data-l="en">Back to the island →</span></a>
+</footer>
+</div>
+<script src="/landing/motion-14.3.0.js"></script>
+<script src="/landing/site-motion.js"></script>
+<script src="/papers/papers.js"></script>
+<script src="/landing/early-access.js"></script>
+</body>
+</html>

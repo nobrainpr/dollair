@@ -1,0 +1,21 @@
+{
+  "name": "dollair-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25 || >=26.12.0 <27"
+  },
+  "scripts": {
+    "start": "node ../tools/server/server.mjs",
+    "postinstall": "node ../tools/server/build-walletconnect.mjs",
+    "build:wallet": "node ../tools/server/build-walletconnect.mjs",
+    "test": "node --test ../tests/game/server.test.mjs ../tests/dollair-lab/server-gameplay.mjs ../tests/dollair-lab/server-link.test.mjs"
+  },
+  "dependencies": {
+    "@reown/appkit": "1.8.19",
+    "@walletconnect/ethereum-provider": "2.26.0",
+    "esbuild": "0.28.2",
+    "ethers": "6.17.0"
+  }
+}

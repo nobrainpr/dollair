@@ -1,0 +1,322 @@
+/* Landing follows the approved island-welcome composition, using the papers' tokens. */
+.landing { overflow-x: clip; }
+.landing ::selection { color: var(--ink); background: var(--amber-bg); }
+.landing { scrollbar-color: var(--edge) var(--sea); }
+.landing a, .landing button { -webkit-tap-highlight-color: transparent; }
+.landing-main { position: relative; z-index: 1; width: min(1420px, calc(100% - 64px)); margin: 22px auto 0; }
+.skip-link { position: fixed; z-index: 100; left: 20px; top: -100px; background: var(--paper); color: var(--ink); padding: 10px 16px; border: 2px solid var(--edge); border-radius: 10px; font-weight: 700; }
+.skip-link:focus { top: 12px; }
+.ocean-islets { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; min-height: 2400px; }
+.ocean-islets img { position: absolute; width: 105px; height: auto; opacity: .8; }
+.ocean-islets img:nth-child(1) { left: -43px; top: 180px; width: 127px; }
+.ocean-islets img:nth-child(2) { right: -45px; top: 490px; }
+.ocean-islets img:nth-child(3) { left: -21px; top: 930px; width: 92px; }
+.ocean-islets img:nth-child(4) { right: -34px; top: 1190px; width: 119px; }
+.ocean-islets img:nth-child(5) { left: -38px; top: 1620px; width: 113px; }
+.ocean-islets img:nth-child(6) { right: -33px; top: 1880px; width: 101px; }
+.ocean-islets img:nth-child(7) { left: max(90px, calc(50% - 400px)); top: 2190px; width: 71px; opacity: .55; }
+.ocean-islets img:nth-child(8) { right: max(80px, calc(50% - 510px)); top: 2400px; width: 67px; opacity: .55; }
+.welcome-window { position: relative; isolation: isolate; min-height: 545px; padding: 48px 50px 20px; background: var(--paper); border: 5px solid var(--edge); border-radius: 24px; box-shadow: 0 7px 0 rgba(23,73,78,.48); }
+.welcome-copy { position: relative; z-index: 2; width: 51%; }
+.welcome-title { margin: 0; font: 700 clamp(58px, 6.95vw, 110px)/.95 var(--pixel); letter-spacing: -.035em; }
+.welcome-title em { font-style: normal; color: var(--edge); }
+.welcome-intro { margin: 20px 0 8px; font-size: clamp(21px, 2.2vw, 32px); line-height: 1.45; font-weight: 500; }
+.platforms { margin: 10px 0 25px; color: var(--muted); font-size: 19px; line-height: 1.5; }
+.welcome-actions { display: flex; align-items: stretch; gap: 14px; }
+.landing-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 73px; padding: 10px 26px; border: 3px solid var(--edge); border-radius: 15px; background: var(--paper); color: var(--ink); box-shadow: 0 4px 0 var(--edge); text-decoration: none; text-align: center; font: 700 22px/1.15 var(--text); }
+.landing-button.amber { background: var(--amber); font-size: 28px; min-width: 260px; }
+.landing-button:hover { color: var(--ink); background: var(--row); }
+.landing-button.amber:hover { background: #f7b552; }
+.landing-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.welcome-island { position: absolute; z-index: 1; width: 62%; right: -2.5%; bottom: -20px; margin: 0;  pointer-events: none; }
+/* Landing illustration is deliberately flatter than the game camera to match approved concept 1. */
+.welcome-island { aspect-ratio: 1.55; }
+.campus-picture { display: block; width: 100%; height: 100%; }
+.loop-window { position: relative; margin-top: 31px; background: var(--paper); border: 3px solid var(--edge); border-radius: 18px; box-shadow: 0 4px 0 var(--edge); overflow: hidden; }
+.window-title { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 0; padding: 10px 24px 12px; color: var(--paper); background: var(--edge); text-align: center; font: 700 clamp(25px, 2.6vw, 34px)/1.15 var(--pixel); }
+.window-title::before, .window-title::after { content: ''; width: 37px; height: 4px; background: #73bbb3; box-shadow: 13px 7px 0 -1px #73bbb3; opacity: .65; }
+.game-loop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 21px 20px; margin: 0; }
+.game-loop li { display: grid; grid-template-columns: minmax(95px, .9fr) minmax(0, 1fr); align-items: stretch; gap: 16px; padding: 0 20px; position: relative; }
+.game-loop li:first-child { padding-left: 0; }
+.game-loop li:last-child { padding-right: 0; }
+.game-loop li + li { border-left: 1px solid var(--rule); }
+.game-loop li + li::before { content: ''; position: absolute; left: -5px; top: calc(50% - 5px); width: 9px; height: 9px; border-top: 3px solid #58b8ad; border-right: 3px solid #58b8ad; transform: rotate(45deg); background: var(--paper); }
+.loop-art { position: relative; border-radius: 10px; overflow: hidden; background: #1e2233; min-height: 186px; }
+.loop-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.build-art img { object-position: 48% center; }
+.shift-art { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 11px; }
+.shift-art img { position: absolute; height: 150px; width: auto; left: 25%; top: -11px; }
+.shift-art px-sprite { position: relative; flex-shrink: 0; }
+.shift-art px-sprite canvas { width: 49px !important; height: auto !important; }
+.shift-art px-sprite:last-child { margin-left: -1px; }
+.train-art img { object-fit: contain; width: 101%; height: 100%; padding: 8px 0 4px 26px; }
+.train-art px-sprite { position: absolute; left: 6px; bottom: 14px; }
+.train-art px-sprite canvas { width: 51px !important; height: auto !important; }
+.loop-copy h3 { display: flex; gap: 9px; align-items: center; margin: 4px 0 8px; font: 700 23px/1.05 var(--pixel); white-space: nowrap; }
+.step-number { flex: none; display: inline-grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; color: var(--edge); background: #c1e6dd; font: 700 17px/1 var(--text); }
+.loop-copy p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.progression-window { margin-top: 65px; padding: 35px 36px 22px; border: 3px solid var(--edge); border-radius: 20px; background: var(--paper); box-shadow: 0 5px 0 var(--edge); }
+.progression-intro { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); gap: 36px; align-items: center; }
+.progression-intro h2, .questions-intro h2 { margin: 0; font: 700 clamp(32px, 3.3vw, 45px)/1.05 var(--pixel); letter-spacing: -.02em; }
+.progression-intro p { max-width: 61ch; margin: 0; color: var(--ink-2); font-size: 17px; line-height: 1.65; }
+.room-journey { display: grid; grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1.2fr); align-items: center; margin-top: 28px; }
+.room-journey figure { margin: 0; min-width: 0; }
+.room-view { display: flex; align-items: center; background: #1e2233; aspect-ratio: 1.63; border-radius: 13px; overflow: hidden; }
+.room-view img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.room-journey figcaption { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 13px 1px 0; font-size: 16px; font-weight: 700; }
+.room-name { margin-left: auto; color: var(--teal-deep); font: 600 18px/1.2 var(--pixel); }
+.journey-arrow { color: var(--teal); width: 24px; margin: 0 auto 30px; }
+.journey-arrow svg { display: block; width: 100%; }
+.progression-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+.questions-window { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: 50px; margin-top: 58px; padding: 34px 36px; border: 3px solid var(--edge); border-radius: 20px; box-shadow: 0 5px 0 var(--edge); background: var(--paper); }
+.questions-intro > px-sprite { margin: 0 0 13px 1px; }
+.questions-intro p { margin: 16px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.questions-list details { border-bottom: 1px solid var(--rule); }
+.questions-list details:first-child { border-top: 1px solid var(--rule); }
+.questions-list summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 67px; padding: 18px 0; list-style: none; cursor: pointer; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.questions-list summary::-webkit-details-marker { display: none; }
+.questions-list summary:hover { color: var(--teal-deep); }
+.questions-list summary svg { display: block; flex: none; width: 18px; height: 18px; stroke: var(--teal-deep); fill: none; stroke-width: 2; }
+.questions-list details[open] summary svg { transform: rotate(180deg); }
+.questions-list p { margin: 0; padding: 0 26px 20px 0; max-width: 65ch; color: var(--ink-2); font-size: 15px; line-height: 1.65; }
+.questions-list a { font-weight: 700; }
+.ready-to-land { display: flex; justify-content: space-between; align-items: center; gap: 32px; margin: 46px 0 30px; padding: 0 38px; color: var(--paper); }
+.ready-to-land h2 { margin: 0; font: 700 clamp(30px, 3vw, 42px)/1.2 var(--pixel); }
+.ready-to-land p { margin: 7px 0 0; color: #e2f0ef; font-size: 16px; }
+.ready-to-land .landing-button { flex: none; min-width: 210px; }
+.landing-footer { position: relative; z-index: 1; max-width: 1280px; padding: 27px 0 34px; margin-left: auto; margin-right: auto; border-top: 1px solid rgba(225,240,237,.35); gap: 10px 20px; }
+.landing-footer .footer-brand { display: inline-flex; align-items: center; gap: 9px; font: 600 22px/1 var(--pixel); text-decoration: none; }
+.footer-copy { font-size: 13px; }
+.landing-footer nav { display: flex; gap: 18px; }
+.landing-footer nav a { font-size: 13px; }
+.landing-footer .contact-link { font-size: 12px; font-weight: 500; }
+
+@media (min-width: 1550px) { .ocean-islets img:nth-child(odd) { left: calc(50% - 780px); } .ocean-islets img:nth-child(even) { right: calc(50% - 780px); } }
+@media (max-width: 1200px) {
+  .landing-button.amber { min-width: 0; }
+  .landing-main { width: calc(100% - 48px); margin-top: 22px; }
+  .welcome-window { min-height: 455px; padding: 35px 30px; }
+  .welcome-title { font-size: clamp(60px, 6.6vw, 78px); }
+  .welcome-copy { width: 52%; }
+  .welcome-intro { font-size: 24px; }
+  .platforms { font-size: 14px; }
+  .welcome-actions { gap: 10px; }
+  .landing-button { padding: 10px 15px; min-height: 57px; font-size: 17px; gap: 8px; }
+  .landing-button.amber { font-size: 20px; }
+  .welcome-island { right: -7%; bottom: -14px; }
+  .game-loop { padding: 18px; }
+  .game-loop li { grid-template-columns: minmax(83px, .8fr) minmax(0, 1fr); padding: 0 15px; gap: 12px; }
+  .loop-art { min-height: 156px; }
+  .loop-copy h3 { font-size: 20px; gap: 7px; }
+  .loop-copy p { font-size: 12.5px; }
+  .step-number { width: 24px; height: 24px; font-size: 14px; }
+  .landing-footer { margin-left: 24px; margin-right: 24px; }
+}
+@media (max-width: 960px) {
+  .welcome-window { min-height: 427px; padding: 30px 26px; }
+  .welcome-title { font-size: 62px; }
+  .welcome-intro { font-size: 21px; margin-top: 20px; }
+  .welcome-copy { width: 53%; }
+  .platforms { font-size: 12px; max-width: 270px; }
+  .welcome-actions { flex-wrap: wrap; gap: 12px; }
+  .landing-button { min-height: 48px; font-size: 15px; padding: 9px 12px; border-radius: 12px; }
+  .landing-button.amber { font-size: 17px; }
+  .landing-button px-icon canvas { width: 20px !important; height: auto !important; }
+  .welcome-island { right: -7%; bottom: 12px; width: 72%; }
+  .loop-window { margin-top: 27px; }
+  .game-loop li { display: flex; flex-direction: column; gap: 13px; padding: 0 17px; }
+  .loop-art { min-height: 0; height: 145px; }
+  .loop-copy h3 { font-size: 23px; }
+  .loop-copy p { font-size: 14px; }
+  .shift-art img { top: -13px; left: 34%; height: 152px; }
+  .shift-art px-sprite canvas { width: 58px !important; }
+  .train-art img { padding-left: 43px; }
+  .train-art px-sprite { left: 18px; }
+  .train-art px-sprite canvas { width: 60px !important; }
+  .progression-window { margin-top: 48px; padding: 28px 28px 22px; }
+  .progression-intro { grid-template-columns: .9fr 1.1fr; gap: 30px; }
+  .progression-intro p { font-size: 15px; }
+  .room-journey { grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); }
+  .room-view { aspect-ratio: 1.4; }
+  .room-journey figcaption { font-size: 14px; }
+  .room-name { font-size: 16px; }
+  .journey-arrow { width: 20px; }
+  .questions-window { grid-template-columns: .8fr 1.2fr; gap: 26px; padding: 28px; margin-top: 45px; }
+  .questions-intro h2 { font-size: 33px; }
+  .questions-list summary { font-size: 15px; }
+  .ready-to-land { padding: 0 15px; }
+}
+@media (max-width: 760px) {
+  .landing-main { width: calc(100% - 28px); margin-top: 17px; }
+  .welcome-window { padding: 29px 26px 0; min-height: 0; border-width: 4px; border-radius: 20px; overflow: hidden; }
+  .welcome-copy { width: 100%; }
+  .welcome-title { font-size: clamp(54px, 9.8vw, 72px); }
+  .welcome-intro { font-size: 22px; margin: 20px 0 8px; }
+  .platforms { max-width: none; font-size: 14px; margin-bottom: 22px; }
+  .welcome-actions { flex-wrap: nowrap; gap: 12px; }
+  .landing-button { min-height: 55px; font-size: 16px; padding: 9px 15px; }
+  .landing-button.amber { font-size: 18px; }
+  .welcome-island { position: relative; width: calc(100% + 66px); right: auto; bottom: auto; margin: 7px -33px 12px; }
+  .dock-pip { width: 8.5%; }
+  .dock-kelvin { width: 7%; }
+  .window-title { gap: 18px; padding: 12px 17px; font-size: 28px; }
+  .window-title::before, .window-title::after { width: 20px; }
+  .game-loop { grid-template-columns: 1fr; padding: 5px 22px; }
+  .game-loop li, .game-loop li:first-child, .game-loop li:last-child { display: grid; grid-template-columns: minmax(110px, .65fr) minmax(0, 1fr); padding: 21px 0; gap: 21px; }
+  .game-loop li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  .game-loop li + li::before { display: none; }
+  .loop-art { height: 145px; }
+  .loop-copy h3 { font-size: 26px; margin-top: 5px; gap: 10px; }
+  .step-number { width: 29px; height: 29px; font-size: 16px; }
+  .loop-copy p { font-size: 15px; }
+  .progression-window { margin-top: 36px; padding: 26px 23px 21px; }
+  .progression-intro { grid-template-columns: 1fr; gap: 16px; }
+  .progression-intro h2 { font-size: 38px; }
+  .progression-intro h2 br { display: none; }
+  .progression-intro p { font-size: 15px; line-height: 1.65; }
+  .room-journey { grid-template-columns: 1fr; gap: 19px; margin-top: 22px; }
+  .room-view { aspect-ratio: 1.57; }
+  .room-journey figcaption { padding-top: 9px; font-size: 15px; }
+  .room-name { font-size: 18px; }
+  .journey-arrow { width: 22px; margin: 0 auto; transform: rotate(90deg); }
+  .progression-note { align-items: flex-start; font-size: 12px; margin-top: 21px; }
+  .questions-window { grid-template-columns: 1fr; gap: 25px; padding: 25px; margin-top: 35px; }
+  .questions-intro { position: relative; padding-right: 74px; }
+  .questions-intro > px-sprite { position: absolute; right: 1px; top: 13px; }
+  .questions-intro h2 { font-size: 36px; }
+  .questions-intro h2 br { display: none; }
+  .questions-intro p { margin-top: 12px; }
+  .questions-list summary { min-height: 62px; font-size: 16px; }
+  .questions-list p { font-size: 14px; }
+  .ready-to-land { margin: 33px 0; gap: 22px; padding: 0 12px; }
+  .ready-to-land h2 { font-size: 32px; }
+  .ready-to-land p { font-size: 14px; }
+  .ready-to-land .landing-button { min-width: 0; }
+  .landing-footer { padding-top: 22px; margin-left: 24px; margin-right: 24px; gap: 15px; }
+  .landing-footer .sp { display: none; }
+  .landing-footer nav { flex-basis: 100%; }
+  .footer-copy { margin-left: auto; text-align: right; font-size: 11px; }
+  .ocean-islets img { opacity: .45; }
+}
+@media (max-width: 430px) {
+  .landing-main { width: calc(100% - 22px); margin-top: 11px; }
+  .welcome-window { padding: 25px 20px 0; }
+  .welcome-title { font-size: clamp(46px, 12vw, 53px); }
+  .welcome-intro { margin-top: 17px; font-size: 19px; }
+  .wide-break { display: none; }
+  .platforms { font-size: 11px; margin-top: 12px; margin-bottom: 19px; white-space: nowrap; }
+  .welcome-actions { gap: 10px; }
+  .landing-button { gap: 7px; font-size: 12.5px; min-height: 51px; padding: 8px 10px; border-width: 2px; border-radius: 11px; }
+  .landing-button.amber { font-size: 16px; }
+  .landing-button px-icon canvas { width: 18px !important; height: auto !important; }
+  .welcome-actions > a { flex: 1; }
+  .welcome-island { width: calc(100% + 60px); margin: 8px -30px 12px; }
+  .loop-window { margin-top: 23px; }
+  .window-title { font-size: 24px; gap: 13px; padding: 12px; }
+  .window-title::before, .window-title::after { width: 13px; box-shadow: 6px 5px 0 -1px #73bbb3; }
+  .game-loop { padding: 3px 15px; }
+  .game-loop li, .game-loop li:first-child, .game-loop li:last-child { grid-template-columns: 112px minmax(0, 1fr); gap: 15px; padding: 17px 0; }
+  .loop-art { height: 137px; }
+  .loop-copy h3 { font-size: 23px; gap: 7px; }
+  .step-number { width: 25px; height: 25px; font-size: 14px; }
+  .loop-copy p { font-size: 13px; line-height: 1.55; }
+  .shift-art img { left: 29%; }
+  .shift-art px-sprite canvas { width: 48px !important; }
+  .train-art px-sprite { left: 3px; bottom: 15px; }
+  .train-art px-sprite canvas { width: 48px !important; }
+  .train-art img { padding-left: 25px; }
+  .progression-window { padding: 24px 18px 18px; }
+  .progression-intro h2 { font-size: 33px; }
+  .progression-intro p { font-size: 14px; }
+  .room-view { aspect-ratio: 1.4; }
+  .room-journey figcaption { font-size: 13px; gap: 5px 8px; }
+  .room-name { font-size: 15px; }
+  .questions-window { padding: 23px 20px; }
+  .questions-intro { padding-right: 54px; }
+  .questions-intro > px-sprite canvas { width: 51px !important; height: auto !important; }
+  .questions-intro h2 { font-size: 31px; }
+  .questions-intro p { font-size: 13px; }
+  .questions-list summary { font-size: 14px; gap: 13px; }
+  .questions-list p { font-size: 13px; padding-right: 8px; }
+  .ready-to-land { flex-direction: column; align-items: flex-start; gap: 18px; padding: 0 10px; }
+  .ready-to-land .landing-button { min-width: 185px; font-size: 20px; min-height: 56px; }
+  .landing-footer { margin-left: 20px; margin-right: 20px; gap: 13px; }
+  .footer-copy { max-width: 145px; }
+}
+@media (max-width: 360px) {
+  .welcome-title { font-size: 43px; }
+  .welcome-window { padding-left: 17px; padding-right: 17px; }
+  .platforms { font-size: 11px; white-space: normal; }
+  .welcome-actions { gap: 8px; }
+  .landing-button.amber { font-size: 14px; }
+  .landing-button { font-size: 12px; padding-left: 7px; padding-right: 7px; gap: 5px; }
+  .landing-button px-icon canvas { width: 15px !important; }
+  .game-loop li, .game-loop li:first-child, .game-loop li:last-child { grid-template-columns: 95px minmax(0, 1fr); gap: 12px; }
+  .loop-copy h3 { font-size: 21px; }
+  .loop-copy p { font-size: 12px; }
+  .room-name { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .landing { scroll-behavior: auto; } .landing *, .landing *::before, .landing *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+@media print { .ocean-islets, .ready-to-land { display: none; } .landing-main { width: 100%; margin: 0; } .welcome-window { min-height: 440px; } .welcome-title { font-size: 64px; } .loop-window, .progression-window, .questions-window { break-inside: avoid; margin-top: 24px; } .landing-footer { color: var(--ink); } }
+/* Cream footer copy sits on a quiet solid teal surface for readable contrast. */
+.ready-to-land { padding: 26px 34px; border-radius: 18px; background: var(--edge); }
+.landing-footer { width: min(1420px, calc(100% - 64px)); margin: 0 auto 28px; padding: 22px 28px; border-top: 0; border-radius: 16px; background: var(--edge); }
+@media (max-width: 1200px) { .landing-footer { width: calc(100% - 48px); } }
+@media (max-width: 760px) { .ready-to-land { padding: 24px; } .landing-footer { width: calc(100% - 28px); padding: 21px 24px; } }
+@media (max-width: 430px) { .ready-to-land { padding: 24px 22px; } .landing-footer { width: calc(100% - 22px); padding: 21px; } }
+@media print { .landing-footer { background: #fff; color: var(--ink); } }
+
+/* Short tactile feedback; navigation leaves the shared bar fixed in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .landing-button {
+    transition: transform 180ms cubic-bezier(.16, 1, .3, 1),
+      box-shadow 180ms cubic-bezier(.16, 1, .3, 1), background-color 160ms ease;
+  }
+  .bar .nav a, .bar .play {
+    transition: background-color 160ms ease, color 160ms ease, box-shadow 180ms ease;
+  }
+  .questions-list summary svg { transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
+  @media (hover: hover) and (pointer: fine) {
+    .landing-button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge); }
+    .landing-button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-button, .bar a, .bar button, .questions-list summary svg { transition: none; }
+}
+
+/* Warm late-afternoon landing. Original geometry, type, and Launch A stay fixed. */
+.landing-clouds{display:none}
+.island-atmosphere{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atmosphere-toggle{min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #83b6aa;border-radius:7px;background:transparent;color:var(--paper);font:600 12px/1.3 var(--text);cursor:pointer}
+.atmosphere-toggle:hover{background:#ffffff12}.atmosphere-toggle:active{background:#ffffff25}
+.atmosphere-toggle svg{width:14px;height:14px;fill:currentColor;shape-rendering:crispEdges}
+.atmosphere-toggle[aria-pressed=true] .motion-play,.atmosphere-toggle[aria-pressed=false] .motion-pause{display:none}
+.atmosphere-toggle[aria-pressed=true] [data-motion-off],.atmosphere-toggle[aria-pressed=false] [data-motion-on]{display:none}
+.atmosphere-toggle:disabled{cursor:default;opacity:.65}
+.landing[data-ambience=warm]{--scene-sun:#f1c980;--scene-shadow:#173c49;background-color:#39849b}
+.landing[data-ambience=warm]::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 88% -10%,#f6d79b44,transparent 58%),radial-gradient(ellipse at 0% 100%,#144f6a33,transparent 70%)}
+.landing[data-ambience=warm]::after{content:'';position:fixed;inset:-35px;z-index:0;pointer-events:none;opacity:.3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='270'%3E%3Cg fill='%23dcecd6'%3E%3Cpath d='M28 54h24v2H28zM34 60h9v2h-9zM224 182h18v2h-18zM219 187h8v2h-8zM129 234h12v2h-12z'/%3E%3C/g%3E%3C/svg%3E") repeat;animation:water-sheen 17s ease-in-out infinite alternate}
+.landing[data-ambience=warm] .welcome-window{background:radial-gradient(ellipse at 94% 0%,#ffe1a7 0%,#fff0d2 28%,var(--paper) 65%);box-shadow:0 7px 0 #17494e7a,0 22px 40px -16px #143e5470,inset 0 2px 0 #fff9e9}
+.landing[data-ambience=warm] .welcome-island::before{content:'';position:absolute;z-index:-1;left:14%;right:9%;bottom:9%;height:18%;border-radius:50%;background:#3b665d25;filter:blur(20px);transform:rotate(-2deg);pointer-events:none}
+.landing[data-ambience=warm] .landing-clouds{display:block;position:absolute;right:0;top:0;width:49%;height:36%;overflow:hidden;border-top-right-radius:19px;pointer-events:none;z-index:0}
+.landing-clouds img{position:absolute;width:30%;height:auto;left:56%;top:7%;opacity:.45;animation:cloud-drift 28s ease-in-out infinite alternate}
+.landing-clouds img+img{width:20%;left:12%;top:20%;opacity:.27;animation-duration:37s;animation-delay:-12s}
+.landing[data-ambience=warm] .ocean-islets{transform:translate(var(--ambient-pan-x,0px),var(--ambient-pan-y,0px));transition:transform 1200ms cubic-bezier(.16,1,.3,1)}
+.landing[data-ambience=warm] .ocean-islets img{filter:drop-shadow(5px 13px 6px #174b5c25);animation:islet-drift 19s ease-in-out infinite alternate}
+.landing[data-ambience=warm] .ocean-islets img:nth-child(2n){animation-duration:25s;animation-delay:-8s;opacity:.62}
+.landing[data-ambience=warm] .ocean-islets img:nth-child(3n){animation-duration:32s;animation-delay:-13s;opacity:.48}
+.landing[data-ambience=warm] .loop-window,.landing[data-ambience=warm] .progression-window,.landing[data-ambience=warm] .questions-window{box-shadow:0 4px 0 var(--edge),0 18px 28px -17px #153c515c,inset 0 1px 0 #fff9e9}
+.landing[data-ambience=warm] .launch-band{box-shadow:0 5px 0 var(--sea-deep),0 17px 30px -17px #153c5166}
+.landing[data-ambience=warm] .landing-footer{position:relative;z-index:1}
+.landing[data-ambience=warm] .landing-button.amber{background:linear-gradient(#f8bd59,#f2a93b);box-shadow:0 4px 0 var(--edge),inset 0 2px 0 #ffdb8f}
+.landing[data-ambience=warm] .landing-button.amber:hover{background:linear-gradient(#ffd07c,#f6b145)}
+.landing[data-ambience=warm] .landing-button.amber:active{box-shadow:0 1px 0 var(--edge),inset 0 2px 0 #e49d31}
+@keyframes water-sheen{from{transform:translate(0,0);opacity:.18}to{transform:translate(24px,9px);opacity:.4}}
+@keyframes cloud-drift{from{transform:translate(-12px,0)}to{transform:translate(12px,4px)}}
+@keyframes islet-drift{from{transform:translate(0,-3px)}to{transform:translate(3px,4px)}}
+.landing[data-ambient-motion=off]::after,.landing[data-ambient-motion=off] .landing-clouds img,.landing[data-ambient-motion=off] .ocean-islets img{animation-play-state:paused}
+.landing[data-ambient-motion=off] .ocean-islets{transform:none;transition:none}
+@media(max-width:760px){.landing[data-ambience=warm] .landing-clouds{top:48%;width:100%;height:16%;opacity:.55}.landing-clouds img{left:74%;top:12%;width:20%}.landing-clouds img+img{display:none}.landing[data-ambience=warm] .welcome-window{background:radial-gradient(ellipse at 100% 55%,#ffe5b5 0%,var(--paper) 65%)}.atmosphere-toggle{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.landing[data-ambience=warm]::after,.landing[data-ambience=warm] .landing-clouds img,.landing[data-ambience=warm] .ocean-islets img{animation:none!important}.landing[data-ambience=warm] .ocean-islets{transform:none;transition:none}}
+@media print{.landing-clouds,.island-atmosphere,.atmosphere-toggle,.landing[data-ambience=warm]::before,.landing[data-ambience=warm]::after{display:none!important}}

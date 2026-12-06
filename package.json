@@ -1,0 +1,26 @@
+{
+  "name": "dollair",
+  "version": "0.1.0",
+  "description": "DOLLAIR: an on-chain game about GPU islands on Robinhood Chain",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25 || >=26.12.0 <27"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix server",
+    "start": "node --env-file-if-exists=.env tools/server/server.mjs",
+    "game": "npm start",
+    "test": "npm run test:game",
+    "test:solana": "node --test tests/dollair-lab/solana.test.mjs",
+    "test:solana-browser": "node tests/game/solana-through.mjs",
+    "test:game": "node --test tests/game/analytics.test.mjs tests/game/public-site.test.mjs tests/game/factory-ui.test.mjs tests/game/mining-panel.test.mjs tests/game/panels-ui.test.mjs tests/game/atmosphere.test.mjs tests/game/early-access.test.mjs tests/game/early-access-live.test.mjs tests/game/early-access-budget.test.mjs tests/game/early-access-egress.test.mjs tests/game/server.test.mjs tests/game/papers.test.mjs tests/game/site-motion.test.mjs tests/game/camera.test.mjs tests/game/navigation.test.mjs tests/game/payment-notice.test.mjs tests/game/upgrades-ui.test.mjs tests/dollair-lab/domain.test.mjs tests/dollair-lab/domain-arena.test.mjs tests/dollair-lab/breach.test.mjs tests/dollair-lab/fpv.test.mjs tests/dollair-lab/army.test.mjs tests/dollair-lab/chess.test.mjs tests/dollair-lab/chess-lobby.test.mjs tests/dollair-lab/combat-balance.test.mjs tests/dollair-lab/wave1.test.mjs tests/dollair-lab/defence.test.mjs tests/dollair-lab/domain-bot.test.mjs tests/dollair-lab/bot-service.test.mjs tests/dollair-lab/movement.test.mjs tests/dollair-lab/control-channel.test.mjs tests/dollair-lab/server-gameplay.mjs tests/dollair-lab/payments.test.mjs tests/dollair-lab/server-raid.test.mjs tests/dollair-lab/server-link.test.mjs tests/dollair-lab/pool.test.mjs tests/dollair-lab/server-pool.test.mjs tests/dollair-lab/consumables.test.mjs tests/dollair-lab/starter-daily.test.mjs tests/dollair-lab/season-core.test.mjs tests/dollair-lab/season.test.mjs tests/dollair-lab/wallet-config.test.mjs tests/dollair-lab/payment-search.test.mjs tests/dollair-lab/return-guest-dollair.test.mjs tests/dollair-lab/analytics.test.mjs tests/dollair-lab/progression.test.mjs tests/dollair-lab/boards.test.mjs tests/dollair-lab/offers.test.mjs tests/dollair-lab/frost.test.mjs tests/dollair-lab/series.test.mjs tests/dollair-lab/audit-2026-10-26.test.mjs tests/dollair-lab/admin.test.mjs tests/dollair-lab/wheel.test.mjs tests/dollair-lab/warehouse.test.mjs tests/dollair-lab/market-demo.test.mjs tests/dollair-lab/market-chain.test.mjs tests/game/wheel-ui.test.mjs tests/dollair-lab/solana.test.mjs",
+    "test:game-art": "node --test tests/game/game-atmosphere.test.mjs tests/game/cozy-campus.test.mjs",
+    "test:game-browser": "node tests/game/play-through.mjs",
+    "test:game-mobile": "node tests/game/mobile-through.mjs",
+    "test:contracts": "npm --prefix contracts test",
+    "test:game-pay": "node tests/game/pay-through.mjs"
+  },
+  "author": "Dollair",
+  "license": "UNLICENSED"
+}
