@@ -62,4 +62,4 @@ Known issue: 6 warehouse / market-demo / server-gameplay tests fail at the momen
 
 ## License
 
-All rights reserved. No license is granted to use, copy, modify, or distribute this code until a license file is added. Vendored and third-party files keep their own licenses (fonts: SIL OFL, `web/landing/MOTION-LICENSE.md`, `server/vendor/walletconnect.js.LEGAL.txt`).
+Copyright (c) 2026 Dollair. All rights reserved. See [LICENSE](LICENSE). Vendored and third-party files keep their own licenses (fonts: SIL OFL, `web/landing/MOTION-LICENSE.md`, `server/vendor/walletconnect.js.LEGAL.txt`).
